@@ -1,0 +1,25 @@
+data:
+  root_env: CLOUDREMOVAL_DATA_ROOT
+  patch_size: 128
+  patch_stride: 96
+  dataset_type: synthetic  # Change only after source/license/QC review.
+  require_cloud_mask: true
+
+training:
+  seed: 42
+  batch_size: 4
+  learning_rate: 0.0001
+  epochs: 20
+  num_workers: 2
+  checkpoint_every: 1
+
+model:
+  name: optical_residual_unet
+  optical_channels: 3  # Verify actual product bands before changing.
+  use_cloud_mask: true
+  use_sar: false
+  use_history: false
+
+evaluation:
+  metrics: [mae, rmse, psnr, ssim]
+  report_cloud_and_clear_regions: true

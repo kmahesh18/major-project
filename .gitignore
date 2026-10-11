@@ -1,0 +1,45 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*token*
+*credentials*
+*.pem
+*.key
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# Data and outputs
+data/raw/
+data/interim/
+data/processed/
+data/patches/
+checkpoints/
+outputs/
+runs/
+logs/
+*.tif
+*.tiff
+*.zip
+*.tar
+*.tar.gz
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.safetensors

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "liss4-cloud-removal"
+version = "0.1.0"
+description = "Lean multi-temporal SAR-optical cloud-removal research pipeline for LISS-IV"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "numpy",
+  "torch",
+  "rasterio",
+  "pyproj",
+  "shapely",
+  "httpx",
+  "pydantic-settings",
+  "fastapi",
+  "uvicorn[standard]",
+  "PyYAML"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
