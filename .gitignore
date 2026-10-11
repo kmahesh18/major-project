@@ -24,10 +24,8 @@ __pycache__/
 *.swp
 
 # Data and outputs
-data/raw/
-data/interim/
-data/processed/
-data/patches/
+data/*/
+!data/README.md
 checkpoints/
 outputs/
 runs/
