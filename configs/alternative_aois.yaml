@@ -1,0 +1,49 @@
+# Bounded catalogue audit for candidate real-data study regions.
+# This file contains public geometry and audit limits only; credentials stay in
+# the local .env and token cache.
+
+audit:
+  start_date: "2023-10-01"
+  end_date: "2026-10-03"
+  max_pages_per_chunk: 25
+  limit_per_page: 500
+  max_reference_gap_days: 180
+  max_sar_gap_days: 30
+  min_exact_overlap_fraction: 0.80
+  min_aoi_coverage_fraction: 0.80
+  liss_collection: "ResourceSat-2A_LISS4-MX70_L2"
+  sar_collections:
+    - "EOS-04_SAR-MRS_L2A"
+    - "EOS-04_SAR-MRS_L2B"
+    - "EOS-04_SAR-FRS1_L2A"
+
+aois:
+  - id: chilika_lake_odisha
+    name: "Chilika Lake, Odisha"
+    priority: 1
+    bbox: [85.15, 19.65, 85.38, 19.88]
+    context_risks:
+      - "Wetland, lagoon and coastal water boundaries can change seasonally."
+      - "Flooding and water-level changes can make historical optical context non-stationary."
+      - "Low relief is favourable for geometric registration, but water has weak optical/SAR features."
+    context_evidence_status: "planning_context_only"
+
+  - id: assam_kaziranga_floodplain
+    name: "Assam floodplain near Kaziranga"
+    priority: 2
+    bbox: [92.85, 26.35, 93.08, 26.58]
+    context_risks:
+      - "Seasonal flooding and river-channel migration can cause substantial land-cover change."
+      - "Wetland, grassland and forest boundaries may change between acquisitions."
+      - "Low-relief floodplain is generally registration-friendly outside water and vegetation change."
+    context_evidence_status: "planning_context_only"
+
+  - id: kerala_kochi_foothills
+    name: "Eastern Kochi and Kerala foothill region"
+    priority: 3
+    bbox: [76.25, 9.85, 76.48, 10.08]
+    context_risks:
+      - "Foothill relief can introduce terrain-dependent SAR layover, shadow and registration effects."
+      - "Monsoon-season cloudiness is a planning concern, not evidence of cloud in a product."
+      - "Dense settlement, plantations and vegetation change may reduce historical-reference suitability."
+    context_evidence_status: "planning_context_only"

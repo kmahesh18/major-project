@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import random
+import time
 from pathlib import Path
 from typing import Any, Dict, Optional, Tuple, Union
 
@@ -13,10 +14,27 @@ import torch.nn as nn
 from torch.utils.data import DataLoader
 
 from cloudremoval.losses import CloudRemovalLoss
-from cloudremoval.metrics import compute_metrics
+from cloudremoval.metrics import compute_metrics, metric_definitions
 from cloudremoval.models.baseline import ResidualUNet
 
 logger = logging.getLogger(__name__)
+
+
+def resolve_device(requested: str = "auto") -> torch.device:
+    """Select CPU/GPU explicitly while preserving CUDA support."""
+    requested = requested.lower()
+    if requested not in {"auto", "cpu", "cuda"}:
+        raise ValueError("device must be one of: auto, cpu, cuda")
+    if requested == "cuda" and not torch.cuda.is_available():
+        raise RuntimeError("CUDA was requested but no CUDA device is available")
+    if requested in {"auto", "cuda"} and torch.cuda.is_available():
+        return torch.device("cuda")
+    return torch.device("cpu")
+
+
+def parameter_count(model: nn.Module) -> int:
+    """Count trainable parameters for reproducible run reports."""
+    return sum(parameter.numel() for parameter in model.parameters() if parameter.requires_grad)
 
 
 def seed_everything(seed: int = 42) -> None:
@@ -79,10 +97,14 @@ def run_tiny_overfit_check(
     epochs: int = 40,
     lr: float = 1e-3,
     checkpoint_dir: Optional[Path] = None,
+    device: Optional[torch.device] = None,
 ) -> Tuple[bool, Dict[str, Any]]:
     """Smoke test: verify that a 2-sample batch overfits towards ~0 loss and reloads deterministically."""
     seed_everything(42)
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if len(dataset) < 2:
+        raise ValueError("Tiny overfit check requires at least two valid patches")
+    device = device or resolve_device()
+    started = time.perf_counter()
 
     # Select first 2 samples
     loader = DataLoader(
@@ -104,6 +126,7 @@ def run_tiny_overfit_check(
 
     initial_loss: float = 0.0
     final_loss: float = 0.0
+    epoch_losses: list[float] = []
 
     model.train()
     for epoch in range(epochs):
@@ -111,10 +134,11 @@ def run_tiny_overfit_check(
             opt = batch["optical"].to(device)
             mask = batch["cloud_mask"].to(device)
             tgt = batch["target_clear"].to(device)
+            valid = batch["valid_mask"].to(device)
 
             optimizer.zero_grad()
             pred = model(opt, cloud_mask=mask)
-            loss = criterion(pred, tgt, cloud_mask=mask)
+            loss = criterion(pred, tgt, cloud_mask=mask, valid_mask=valid)
             loss.backward()
             optimizer.step()
 
@@ -122,6 +146,7 @@ def run_tiny_overfit_check(
             if epoch == 0:
                 initial_loss = current_loss
             final_loss = current_loss
+        epoch_losses.append(round(final_loss, 6))
 
     # Verify loss reduction (loss dropped significantly and is under 0.05)
     loss_reduced = final_loss < (initial_loss * 0.4) or final_loss < 0.05
@@ -130,11 +155,19 @@ def run_tiny_overfit_check(
     model.eval()
     with torch.no_grad():
         pred = model(opt, cloud_mask=mask)
-        metrics = compute_metrics(pred, tgt, cloud_mask=mask)
+        metrics = compute_metrics(pred, tgt, cloud_mask=mask, valid_mask=valid)
+        persistence_metrics = compute_metrics(opt, tgt, cloud_mask=mask, valid_mask=valid)
 
     # Checkpoint save and reload test
     ckpt_path = (checkpoint_dir or Path("./checkpoints")) / "smoke_overfit_checkpoint.pt"
-    save_checkpoint(model, optimizer, epoch=epochs, metrics=metrics, path=ckpt_path)
+    save_checkpoint(
+        model, optimizer, epoch=epochs, metrics=metrics, path=ckpt_path,
+        extra_config={"model": {"name": "optical_residual_unet", "optical_channels": 3,
+                                 "use_cloud_mask": True, "use_sar": False, "use_history": False,
+                                 "base_features": 16},
+                      "dataset_type": getattr(dataset, "dataset_type", "unknown"),
+                      "normalization": "fixture_values_in_0_1"},
+    )
 
     # Instantiate new model and load checkpoint
     model_reloaded = ResidualUNet(
@@ -157,11 +190,24 @@ def run_tiny_overfit_check(
 
     summary = {
         "success": success,
+        "dataset_type": getattr(dataset, "dataset_type", "unknown"),
+        "num_samples_evaluated": 2,
+        "device": str(device),
+        "torch_threads": torch.get_num_threads(),
+        "parameter_count": parameter_count(model),
+        "patch_shape": list(opt.shape),
+        "epochs": epochs,
+        "learning_rate": lr,
+        "duration_seconds": round(time.perf_counter() - started, 3),
+        "epoch_losses": epoch_losses,
         "initial_loss": round(initial_loss, 5),
         "final_loss": round(final_loss, 5),
         "loss_reduced": loss_reduced,
         "deterministic_reload": deterministic_pass,
         "checkpoint_path": str(ckpt_path),
+        "persistence_metrics": persistence_metrics,
+        "model_metrics": metrics,
         "final_metrics": metrics,
+        "metric_definitions": metric_definitions(),
     }
     return success, summary

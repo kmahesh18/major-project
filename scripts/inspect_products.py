@@ -20,7 +20,7 @@ if str(src_dir) not in sys.path:
     sys.path.insert(0, str(src_dir))
 
 from cloudremoval.preprocessing import inspect_product_archive
-from cloudremoval.settings import get_settings
+from cloudremoval.settings import external_path, get_settings
 
 logging.basicConfig(
     level=logging.INFO,
@@ -58,32 +58,28 @@ def main() -> int:
 
     args = parser.parse_args()
     settings = get_settings()
-    out_dir = args.output_dir or settings.qc_dir
+    out_dir = external_path(args.output_dir or settings.qc_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
     archives: List[Path] = []
     if args.inputs:
         for p in args.inputs:
+            p = external_path(p)
             if p.is_file():
                 archives.append(p)
             else:
                 logger.warning("Specified input path does not exist: %s", p)
     elif args.zip_dir:
+        args.zip_dir = external_path(args.zip_dir)
         if args.zip_dir.is_dir():
             archives.extend(sorted(args.zip_dir.glob("*.zip")))
         else:
             logger.error("ZIP directory does not exist: %s", args.zip_dir)
             return 1
     else:
-        # Check settings.raw_dir, then fallback to old repo downloads dir
-        raw_zips = list(settings.raw_dir.glob("*.zip"))
-        if raw_zips:
-            archives.extend(sorted(raw_zips))
-        else:
-            default_old = Path("/home/mahi/Documents/major/data/root/downloads/bhoonidhi")
-            if default_old.is_dir():
-                logger.info("Scanning existing downloaded archives in %s", default_old)
-                archives.extend(sorted(default_old.glob("*.zip")))
+        # Only inspect the configured project data root. Never search legacy
+        # workspaces or an arbitrary user directory for products.
+        archives.extend(sorted(settings.raw_dir.glob("*.zip")))
 
     if not archives:
         logger.error("No ZIP archives found to inspect.")
@@ -119,7 +115,7 @@ def main() -> int:
         stem = Path(r["archive_name"]).stem
         short_stem = stem[:38] + ".." if len(stem) > 40 else stem
         integrity = "VALID" if r.get("integrity_ok") else "CORRUPT"
-        has_mask = "PRESENT" if r.get("has_cloud_mask_layer") else "ABSENT (Unknown)"
+        has_mask = "N/A" if r.get("cloud_status") == "not_applicable" else "UNVERIFIED"
         size_str = f"{r.get('archive_size_mb', 0):.1f} MB"
         sensor_str = r.get("sensor", "Unknown")[:18]
         print(f"{short_stem:40s} | {sensor_str:18s} | {size_str:8s} | {integrity:9s} | {has_mask}")
@@ -127,10 +123,11 @@ def main() -> int:
     print("=" * 90)
     print("QC Findings:")
     print("1. All archives tested for ZIP CRC integrity.")
-    print("2. LISS-IV products lack cloud masks: cloud cover remains UNKNOWN.")
+    print("2. Mask filenames alone do not verify a cloud mask; optical cloud status remains unknown.")
     print(f"3. All detailed reports saved under: {out_dir}\n")
 
-    return 0
+    return 0 if all(r.get("integrity_ok") and r.get("rasters") and all(
+        band.get("status") == "ok" for band in r["rasters"]) for r in reports) else 1
 
 
 if __name__ == "__main__":

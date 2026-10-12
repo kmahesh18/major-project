@@ -22,9 +22,10 @@ __pycache__/
 .idea/
 .DS_Store
 *.swp
+.opencode/
 
 # Data and outputs
-data/*/
+data/*
 !data/README.md
 checkpoints/
 outputs/
@@ -41,3 +42,4 @@ logs/
 *.pth
 *.ckpt
 *.safetensors
+*.part

@@ -9,8 +9,7 @@ Build a compact, reproducible research pipeline for multi-temporal SAR–optical
 1. `README.md`
 2. `PLAN.md`
 3. `ARCHITECTURE.md`
-4. The supplied project handover (`new.md`) if the user has placed it locally.
-5. `major_11(8).pptx` literature review, especially problem statement, limitations, and the papers summarized in the literature-review slides.
+4. User-supplied handover and literature-review files, if present in this workspace.
 
 Do not treat the handover as infallible. It is evidence from a previous attempt and should be verified when necessary.
 
@@ -22,8 +21,9 @@ Do not treat the handover as infallible. It is evidence from a previous attempt 
 - Never use SAR as optical ground truth.
 - Never treat a historical image as target-date ground truth without explicit justification.
 - Keep synthetic, public-proxy, and real LISS-IV datasets and metrics separate.
-- The previous Hyderabad target/reference/SAR triplet is rejected for real-cloud supervised learning until new evidence resolves its cloud-status and registration failures.
-- The 32 synthetic patches are smoke-test / tiny-overfit fixtures only.
+- Previously rejected samples remain rejected until new evidence resolves their QC failures.
+- Synthetic fixtures are smoke-test / tiny-overfit data only.
+- Work in this repository and its explicitly configured repository-local data root. Never discover or reuse data/code from sibling workspaces or add fallback paths to them.
 - Do not claim paper-exact DB-CR, DiffCR, SADER, or another published method unless its implementation, objective, conditioning, schedule, and sampler match the paper.
 - Do not claim novelty such as “first system” without systematic prior-art verification.
 - Never commit data, weights, generated arrays, token caches, `.env`, virtual environments, or caches.
@@ -42,7 +42,7 @@ Do not treat the handover as infallible. It is evidence from a previous attempt 
 ## Required development sequence
 
 1. Inspect repository and environment; summarize current state before editing.
-2. Establish `.gitignore`, `.env.example`, package metadata, and external data root.
+2. Establish `.gitignore`, `.env.example`, package metadata, and repository-local data root.
 3. Implement bounded Bhoonidhi catalogue audit and secret-safe metadata storage.
 4. Inspect already downloaded products before downloading duplicates.
 5. Implement scene manifest, raster inspection, product QC, and rejection reports.

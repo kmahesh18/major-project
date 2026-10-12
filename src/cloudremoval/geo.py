@@ -124,6 +124,8 @@ def measure_phase_correlation(
         raise ValueError(f"Arrays must be 2D, got ref={ref.shape}, mov={mov.shape}")
     if ref.shape != mov.shape:
         raise ValueError(f"Array shapes must match: ref={ref.shape} vs mov={mov.shape}")
+    if min(ref.shape) < 4 or not np.isfinite(ref).all() or not np.isfinite(mov).all():
+        raise ValueError("Registration needs finite arrays of at least 4x4 pixels")
 
     ref_std = float(np.std(ref))
     mov_std = float(np.std(mov))
@@ -155,8 +157,7 @@ def measure_phase_correlation(
     if dx > w // 2:
         dx -= w
 
-    # Invert sign to match convention: moving + (dy, dx) = reference
-    dy, dx = -dy, -dx
+    # ref * conj(moving) already yields the correction to apply to moving.
     peak = float(correlation[peak_idx])
 
     if max_shift_pixels is not None and (abs(dy) > max_shift_pixels or abs(dx) > max_shift_pixels):
@@ -170,7 +171,7 @@ def measure_phase_correlation(
         )
 
     confidence = peak >= threshold
-    status = "aligned" if confidence else "unreliable_correlation_below_threshold"
+    status = "translation_estimated" if confidence else "unreliable_correlation_below_threshold"
 
     return RegistrationResult(
         dy_pixels=dy,

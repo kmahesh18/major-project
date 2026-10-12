@@ -1,38 +1,59 @@
 """Environment settings with safe credential handling.
 
-Loads configuration from .env file. Never logs, prints, or serializes
-credentials. Access tokens are managed at call sites, not cached here.
+Loads configuration from the repository-local ``.env`` file. Runtime data is
+kept under the ignored ``data/liss4-cloud-removal-data`` subtree so the whole
+project is portable as one directory while source files remain protected from
+accidental artifact writes. Credentials are never logged or serialized.
 """
 
 from __future__ import annotations
 
-import os
 from pathlib import Path
 from typing import Optional
 
 from pydantic import AliasChoices, Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_DATA_ROOT = REPOSITORY_ROOT / "data" / "liss4-cloud-removal-data"
+
+
+def external_path(path: Path) -> Path:
+    """Resolve an artifact path under the single project data root.
+
+    The historical implementation required an external data directory. The
+    project now intentionally keeps ignored data beside the source tree, so
+    allowing the entire repository would be too broad: source files and
+    configuration must still be protected. The data root and its descendants
+    are the only accepted runtime destinations.
+    """
+    resolved = path.expanduser().resolve()
+    allowed_root = PROJECT_DATA_ROOT.resolve()
+    if not allowed_root.is_relative_to(REPOSITORY_ROOT.resolve()):
+        raise ValueError("Project data root must not be a symlink outside the repository")
+    if resolved != allowed_root and not resolved.is_relative_to(allowed_root):
+        raise ValueError(
+            "Runtime artifacts must be stored under "
+            f"{allowed_root}; paths outside the project data root are refused"
+        )
+    return resolved
+
 
 class Settings(BaseSettings):
     """Project settings loaded from environment / .env file."""
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=REPOSITORY_ROOT / ".env",
         env_file_encoding="utf-8",
         extra="ignore",
+        env_ignore_empty=True,
     )
 
     # ── Data root ──────────────────────────────────────────────────
     cloudremoval_data_root: Path = Field(
-        default=Path("./data").resolve(),
-        validation_alias=AliasChoices(
-            "CLOUDREMOVAL_DATA_ROOT",
-            "CLOUDBRIDGE_DATA_ROOT",
-            "cloudremoval_data_root",
-            "cloudbridge_data_root",
-        ),
-        description="Absolute path to the external data directory.",
+        default=PROJECT_DATA_ROOT,
+        validation_alias=AliasChoices("CLOUDREMOVAL_DATA_ROOT", "cloudremoval_data_root"),
+        description="Absolute path to the ignored project data directory.",
     )
 
     @property
@@ -44,11 +65,13 @@ class Settings(BaseSettings):
         default="",
         description="Bhoonidhi API username.",
         repr=False,
+        exclude=True,
     )
     bhoonidhi_password: str = Field(
         default="",
         description="Bhoonidhi API password.",
         repr=False,
+        exclude=True,
     )
 
     # ── Optional HuggingFace credentials ──────────────────────────
@@ -56,19 +79,20 @@ class Settings(BaseSettings):
         default="",
         description="HuggingFace API token.",
         repr=False,
+        exclude=True,
     )
     hf_username: str = Field(
         default="",
         description="HuggingFace username.",
+        repr=False,
+        exclude=True,
     )
 
     @field_validator("cloudremoval_data_root")
     @classmethod
     def _validate_data_root(cls, v: Path) -> Path:
-        v = v.expanduser().resolve()
-        if not v.exists():
-            v.mkdir(parents=True, exist_ok=True)
-        if not v.is_dir():
+        v = external_path(v)
+        if v.exists() and not v.is_dir():
             raise ValueError(f"CLOUDREMOVAL_DATA_ROOT is not a directory: {v}")
         return v
 
@@ -115,7 +139,7 @@ class Settings(BaseSettings):
         return self._ensure_subdir("predictions")
 
     def _ensure_subdir(self, name: str) -> Path:
-        d = self.cloudremoval_data_root / name
+        d = external_path(self.cloudremoval_data_root / name)
         d.mkdir(parents=True, exist_ok=True)
         return d
 
@@ -127,7 +151,7 @@ class Settings(BaseSettings):
         return (
             f"Settings(data_root={self.cloudremoval_data_root!r}, "
             f"bhoonidhi_user={'set' if self.bhoonidhi_username else 'unset'}, "
-            f"hf_user={self.hf_username or 'unset'})"
+            f"hf_user={'set' if self.hf_username else 'unset'})"
         )
 
     def __str__(self) -> str:

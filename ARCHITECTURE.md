@@ -48,11 +48,20 @@ repo/
 │   └── README.md
 ├── scripts/
 │   ├── audit_bhoonidhi.py
+│   ├── download_bhoonidhi.py
 │   ├── inspect_products.py
 │   ├── build_manifest.py
-│   ├── prepare_patches.py
+│   ├── run_spatial_qc.py
+│   ├── mask_review.py
+│   ├── split_manifest.py
+│   ├── compute_real_stats.py
+│   ├── prepare_real_patches.py
+│   ├── product_evidence.py
+│   ├── relocate_data_paths.py
+│   ├── create_synthetic_smoke.py
+│   ├── evaluate_model.py
 │   ├── train.py
-│   └── evaluate.py
+│   └── evaluate_model.py
 └── src/cloudremoval/
     ├── __init__.py
     ├── settings.py
@@ -68,14 +77,23 @@ repo/
     └── api.py
 ```
 
-Only create `diffusion.py` once the baseline and data contract work; do not leave empty placeholders. Keep generated data outside this tree. A single default YAML is enough initially; add experiment configs only when an experiment actually exists.
+Only create `diffusion.py` once the baseline and data contract work; do not leave empty placeholders. Keep generated data under the ignored project data root rather than beside source files. A single default YAML is enough initially; add experiment configs only when an experiment actually exists.
 
 ## Responsibilities
 
-- `settings.py`: environment settings, data-root resolution, safe credential loading.
+- `settings.py`: environment settings, repository-local data-root resolution, safe credential loading.
 - `scripts/audit_bhoonidhi.py`: bounded catalogue query, token lifecycle, request throttling/backoff, secret-safe catalogue export.
+- `scripts/download_bhoonidhi.py`: plan-only by default; bounded sequential download of an explicit online shortlist with checksums.
 - `scripts/inspect_products.py`: archive checksum/integrity, archive-member listing, raster metadata, valid pixel summaries.
 - `scripts/build_manifest.py`: join source scenes and candidate pairs; retain unknowns and rejection reasons.
+- `scripts/run_spatial_qc.py`: reported footprint-polygon overlap, target-grid feasibility and exploratory native-pixel translation diagnostics. Stable-feature residual registration remains a separate QC gate.
+- `scripts/mask_review.py`: explicit manual mask-review tasks and class-code validation; unknown pixels are never relabelled as clear or cloud.
+- `scripts/split_manifest.py`: evidence-gated scene/AOI-connected train/validation/test splits before patch extraction.
+- `scripts/compute_real_stats.py`: calibrated, train-scene-only normalization statistics after split validation.
+- `scripts/prepare_real_patches.py`: windowed, calibrated real patches with nearest categorical masks and valid-target masks after all gates pass.
+- `scripts/relocate_data_paths.py`: one-time, local-only repair of known artifact path fields after moving the ignored data root.
+- `scripts/create_synthetic_smoke.py`: deterministic synthetic fixtures for loader/model/checkpoint smoke tests only.
+- `scripts/evaluate_model.py`: checkpoint evaluation with benchmark-compatible metrics and persistence comparison.
 - `preprocessing.py`: explicit common-grid setup, reprojection, registration checks, normalization, patch extraction.
 - `data.py`: dataset manifest reader, sample validation, optional modality handling.
 - `models/baseline.py`: compact residual U-Net or CNN; input is target optical plus cloud/valid mask.
@@ -181,4 +199,4 @@ First inspect official DiffCR code and weights. Treat general image inpainting, 
 - Remove auth headers, tokens, signed URLs, and sensitive account fields from logs.
 - Respect Bhoonidhi request limits and retry/backoff guidance.
 - Store raw source products immutably and hash them.
-- Keep downloaded data, token caches, checkpoints, and generated rasters outside Git.
+- Keep downloaded data, token caches, checkpoints, and generated rasters in the ignored project data root and outside Git.

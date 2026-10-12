@@ -4,16 +4,9 @@
 
 Develop and evaluate a multi-temporal SAR–optical reconstruction framework for cloud-obscured Resourcesat-2A LISS-IV imagery. The intended model uses target-date optical data, historical optical context, and EOS-04/RISAT SAR context where available and valid. The system must prefer evidence-grounded reconstruction over plausible hallucination.
 
-## Evidence from the previous attempt
+## Current data milestone
 
-The previous handover records 90 online LISS-IV catalogue features and 80 online EOS-04 SAR features for a Hyderabad AOI `[78.38, 17.31, 78.55, 17.46]` over 2023-10-01 to 2026-10-03. These are catalogue candidates, not validated training examples.
-
-The selected products were:
-- LISS-IV target: 2024-06-14
-- LISS-IV historical candidate: 2024-04-27
-- EOS-04 SAR: 2024-06-29
-
-The handover rejects this triplet for real-cloud supervised training because cloud/clear status is unknown, cloud percentage is `-NA-`, the LISS-IV grids differ by about 725 m east and 175 m north, SAR is 18 m versus LISS-IV at 5 m, and phase-correlation confidence was 0.148 (below the recorded 0.25 threshold). LISS-IV optical physical units/scale/offset also remain unresolved. The 32 synthetic samples are one-AOI training-only smoke fixtures without independent validation/test data.
+The three alternative AOIs are defined in `configs/alternative_aois.yaml`. The Assam archive-QC inventory has seven downloaded products in the configured repository-local data root, with intact ZIPs, local SHA-256 receipts and sidecar/raster metadata. A newly downloaded 48-day optical pair has about 99% reported-footprint overlap, but both products lack verified cloud masks and authoritative radiometry; all three exploratory registration windows exceed the shift bound. The pair and the earlier catalogue candidates remain unresolved, with no accepted supervised sample. Keep a separate public-proxy track until real-data gates pass. A two-sample synthetic CPU smoke run verifies the optical baseline, masked metrics, checkpoint reload, and persistence comparison.
 
 ## Guiding strategy
 
@@ -26,12 +19,12 @@ Do not start by implementing a large diffusion architecture. Start by proving th
 - [ ] Create a new Git repository.
 - [ ] Add `.gitignore` before copying or downloading data.
 - [ ] Use Python 3.11 and a local virtual environment.
-- [ ] Set an external `CLOUDREMOVAL_DATA_ROOT`.
+- [x] Set a repository-local ignored `CLOUDREMOVAL_DATA_ROOT` under `data/liss4-cloud-removal-data`.
 - [ ] Add only the four project docs, package metadata, environment template, and minimal config.
-- [ ] Inspect the previous downloaded archives in place; do not duplicate 2.5 GB unnecessarily.
+- [x] Keep the copied data root under this repository and inspect only products explicitly selected by the current audit.
 - [ ] Ensure `.env`, access/refresh tokens, HF tokens, cookies, and token caches are ignored.
 
-**Exit condition:** clean repo, environment imports, external data path is configured, no secrets tracked.
+**Exit condition:** clean repo, environment imports, repository-local data path is configured, no secrets tracked.
 
 ## Phase 1 — Catalogue audit and data discovery
 
@@ -39,7 +32,7 @@ Do not start by implementing a large diffusion architecture. Start by proving th
 - [ ] Authenticate without requesting a new token for every call; refresh when needed.
 - [ ] Query a bounded AOI/date range for `ResourceSat-2A_LISS4-MX70_L2`.
 - [ ] Query relevant EOS-04 collections independently; compare acquisition times, geometry, mode, polarization, processing level, and online status.
-- [ ] Save query JSON and catalogue responses to the external catalogue folder, with secrets stripped.
+- [ ] Save query JSON and catalogue responses to the repository-local catalogue folder, with secrets stripped.
 - [ ] Keep product ID, timestamp, geometry, processing level, online state, and license/access terms.
 - [ ] Inspect already downloaded product sidecars before downloading again.
 - [ ] Build a candidate table for each target scene: target optical, possible cloud mask, possible clear references, SAR candidates, temporal gaps, footprint overlap, and unresolved facts.
@@ -79,14 +72,14 @@ Do not start by implementing a large diffusion architecture. Start by proving th
 
 ## Phase 4 — First baseline
 
-1. Persistence baseline: copy visible input pixels as a simple reference.
-2. Optical-only residual CNN/small U-Net, conditioned on optical and cloud mask.
-3. Masked reconstruction loss plus a simple full-valid-region loss as appropriate.
-4. Tiny-overfit check on a handful of synthetic examples.
-5. Save/reload checkpoint and verify deterministic inference.
+1. [x] Persistence baseline: copy visible input pixels as a simple reference.
+2. [x] Optical-only residual CNN/small U-Net, conditioned on optical and cloud mask.
+3. [x] Masked reconstruction loss plus a simple full-valid-region loss as appropriate.
+4. [x] Tiny-overfit check on two synthetic examples.
+5. [x] Save/reload checkpoint and verify deterministic inference.
 6. Evaluate on held-out scenes only when ground truth is valid.
 
-Do not use the 32 existing synthetic patches to claim generalization or real-cloud performance. They are only useful to check that the data loader, forward pass, loss, optimizer, checkpointing, and inference path work.
+Synthetic smoke fixtures only check the loader, forward pass, optimizer and checkpoint/inference path; they do not demonstrate generalization or real-cloud performance.
 
 **Exit condition:** repeatable optical baseline with documented target provenance and held-out metrics where possible.
 
@@ -144,7 +137,7 @@ Keep training as a CLI process. Do not start expensive training inside a normal 
 
 ## First week — concrete sequence
 
-**Day 1:** initialize repo, `.gitignore`, environment, external data root; inspect existing ZIPs and sidecars.
+**Day 1:** initialize repo, `.gitignore`, environment, repository-local data root; inspect existing ZIPs and sidecars.
 
 **Day 2:** implement one bounded Bhoonidhi search script and save safe catalogue metadata. Query LISS-IV and EOS-04 independently.
 
@@ -154,7 +147,7 @@ Keep training as a CLI process. Do not start expensive training inside a normal 
 
 **Day 5:** define manifests and scene-level splits; audit cloud-mask/clear-reference availability. Decide whether real-cloud supervision is feasible.
 
-**Day 6:** create tiny synthetic smoke data or a verified public proxy; train optical-only baseline and save/reload checkpoint.
+**Day 6:** [x] create tiny synthetic smoke data; train optical-only baseline and save/reload checkpoint on CPU.
 
 **Day 7:** evaluate pipeline correctness, write QC summary, and decide the next step based on evidence—not on whether a complex model can be made to run.
 

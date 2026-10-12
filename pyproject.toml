@@ -13,10 +13,7 @@ dependencies = [
   "rasterio",
   "pyproj",
   "shapely",
-  "httpx",
   "pydantic-settings",
-  "fastapi",
-  "uvicorn[standard]",
   "PyYAML"
 ]
 

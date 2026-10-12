@@ -6,21 +6,26 @@ and metadata-only catalogue auditing. Never logs or leaks credentials.
 
 from __future__ import annotations
 
-import base64
+import hashlib
 import json
 import logging
+import math
 import os
+import re
+import shutil
 import tempfile
 import time
-from dataclasses import dataclass, field
+import zipfile
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from http.client import IncompleteRead
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 from urllib.error import HTTPError, URLError
-from urllib.parse import parse_qsl, urljoin, urlparse
-from urllib.request import Request, urlopen
+from urllib.parse import urlencode, urljoin, urlsplit, urlunsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from cloudremoval.settings import Settings, get_settings
+from cloudremoval.settings import Settings, external_path, get_settings
 
 logger = logging.getLogger(__name__)
 
@@ -28,6 +33,7 @@ API_ROOT = "https://bhoonidhi-api.nrsc.gov.in"
 TOKEN_URL = f"{API_ROOT}/auth/token"
 SEARCH_URL = f"{API_ROOT}/data/search"
 COLLECTIONS_URL = f"{API_ROOT}/data/collections"
+DOWNLOAD_URL = f"{API_ROOT}/download"
 
 DEFAULT_TIMEOUT = 30
 DEFAULT_ATTEMPTS = 5
@@ -35,11 +41,52 @@ TOKEN_EXPIRY_SKEW_SECONDS = 90
 MAX_RETRY_DELAY_SECONDS = 60.0
 SEARCH_INTERVAL_SECONDS = 0.35  # ~3 requests/second max
 MAX_API_DATE_RANGE_DAYS = 365
+DOWNLOAD_CHUNK_SIZE = 1024 * 1024
+
+
+class _SafeRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if urlsplit(newurl).scheme != "https":
+            raise BhoonidhiError("Refusing a non-HTTPS API redirect")
+        redirected = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if redirected and urlsplit(req.full_url).netloc != urlsplit(newurl).netloc:
+            for header in ("Authorization", "Cookie"):
+                redirected.remove_header(header)
+        return redirected
+
+
+urlopen = build_opener(_SafeRedirect()).open
+
+
+def retry_delay(header: Optional[str], fallback: float) -> float:
+    """Respect numeric and HTTP-date Retry-After; stop if it exceeds our budget."""
+    try:
+        wait = float(header) if header else fallback
+    except ValueError:
+        try:
+            wait = parsedate_to_datetime(header).timestamp() - time.time()
+        except (TypeError, ValueError, OverflowError):
+            wait = fallback
+    if not math.isfinite(wait):
+        wait = fallback
+    if wait > MAX_RETRY_DELAY_SECONDS:
+        raise BhoonidhiError("Server requested a longer cooldown; retry later")
+    return max(0.0, wait)
 
 # Known Collections
 COLLECTION_LISS4_RS2A = "ResourceSat-2A_LISS4-MX70_L2"
 COLLECTION_LISS4_RS2 = "ResourceSat-2_LISS4-MX70_L2"
-COLLECTION_SAR_EOS04 = "EOS-04_SAR-MRS_L2B"
+COLLECTION_SAR_EOS04_L2A = "EOS-04_SAR-MRS_L2A"
+COLLECTION_SAR_EOS04_L2B = "EOS-04_SAR-MRS_L2B"
+COLLECTION_SAR_EOS04_FRS1_L2A = "EOS-04_SAR-FRS1_L2A"
+# Backwards-compatible alias for callers that used the earlier single-SAR
+# audit. New audits should query the three collections independently.
+COLLECTION_SAR_EOS04 = COLLECTION_SAR_EOS04_L2B
+COLLECTIONS_SAR_EOS04 = (
+    COLLECTION_SAR_EOS04_L2A,
+    COLLECTION_SAR_EOS04_L2B,
+    COLLECTION_SAR_EOS04_FRS1_L2A,
+)
 
 
 class BhoonidhiError(RuntimeError):
@@ -59,30 +106,69 @@ class BhoonidhiHTTPError(BhoonidhiError):
         super().__init__(message)
 
 
-def _redact(text: str, secrets: Optional[List[str]] = None) -> str:
-    """Strip secret values from error strings."""
-    result = str(text)
-    if secrets:
-        for s in secrets:
-            if s and len(s) >= 3:
-                result = result.replace(s, "<redacted>")
-    return result
-
-
-def _jwt_expiry(token: str) -> Optional[float]:
-    """Extract expiry from JWT payload without verification."""
-    if not token:
-        return None
-    pieces = token.split(".")
-    if len(pieces) != 3:
-        return None
+def redact_url(value: str) -> str:
+    """Remove query strings/fragments that may contain signed URL secrets."""
     try:
-        padded = pieces[1] + "=" * (-len(pieces[1]) % 4)
-        payload = json.loads(base64.urlsafe_b64decode(padded.encode("ascii")).decode("utf-8"))
-        exp = payload.get("exp")
-        return float(exp) if exp is not None else None
+        parsed = urlsplit(str(value))
+        if not parsed.scheme or not parsed.netloc:
+            return str(value)
+        return urlunsplit((parsed.scheme, parsed.netloc.rsplit("@", 1)[-1], parsed.path, "", ""))
     except Exception:
-        return None
+        return "<redacted-url>"
+
+
+_SENSITIVE_KEY_PARTS = (
+    "token",
+    "access_token",
+    "refresh_token",
+    "authorization",
+    "cookie",
+    "password",
+    "secret",
+    "userid",
+    "user_id",
+    "username",
+)
+
+
+def redact_catalogue_payload(value: Any) -> Any:
+    """Return a JSON-safe catalogue object without auth or signed URL material.
+
+    STAC responses are useful evidence and are persisted outside Git, but an
+    API response can contain a signed asset URL or an unexpected token field.
+    This recursive sanitizer is applied before catalogue JSON is written or
+    included in an error message.
+    """
+    if isinstance(value, dict):
+        safe: Dict[str, Any] = {}
+        for key, item in value.items():
+            key_text = str(key)
+            key_lower = key_text.lower()
+            if any(part in key_lower for part in _SENSITIVE_KEY_PARTS):
+                safe[key_text] = "<redacted>"
+            elif key_lower in {"href", "url", "uri"} and isinstance(item, str):
+                safe[key_text] = redact_url(item)
+            else:
+                safe[key_text] = redact_catalogue_payload(item)
+        return safe
+    if isinstance(value, list):
+        return [redact_catalogue_payload(item) for item in value]
+    if isinstance(value, tuple):
+        return [redact_catalogue_payload(item) for item in value]
+    if isinstance(value, str) and value.startswith(("https://", "http://")):
+        return redact_url(value)
+    return value
+
+
+def _parse_query_datetime(value: str, end_of_day: bool = False) -> datetime:
+    """Parse a date or RFC3339 timestamp as an aware UTC datetime."""
+    text = str(value).strip()
+    if len(text) == 10:
+        text = f"{text}T{'23:59:59' if end_of_day else '00:00:00'}Z"
+    dt = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
 
 
 class BhoonidhiAuth:
@@ -90,12 +176,7 @@ class BhoonidhiAuth:
 
     def __init__(self, settings: Optional[Settings] = None, cache_path: Optional[Path] = None):
         self.settings = settings or get_settings()
-        self.cache_path = cache_path or (
-            Path.home() / ".cache" / "cloudremoval" / "bhoonidhi_token.json"
-        )
-        self._secrets = [
-            s for s in [self.settings.bhoonidhi_password, self.settings.bhoonidhi_username] if s
-        ]
+        self.cache_path = external_path(cache_path or self.settings.data_root / "cache" / "bhoonidhi_token.json")
 
     def _read_cache(self) -> Optional[Dict[str, Any]]:
         try:
@@ -145,7 +226,9 @@ class BhoonidhiAuth:
         if refresh_token:
             try:
                 return self._refresh_token(str(refresh_token))
-            except Exception:
+            except BhoonidhiHTTPError as exc:
+                if exc.status_code not in {400, 401}:
+                    raise
                 logger.debug("Token refresh failed; falling back to password login.")
 
         # Perform password login
@@ -168,9 +251,9 @@ class BhoonidhiAuth:
 
     def _refresh_token(self, refresh_token: str) -> str:
         payload = {
+            "userId": self.settings.bhoonidhi_username,
             "refresh_token": refresh_token,
             "grant_type": "refresh_token",
-            "userId": self.settings.bhoonidhi_username,
         }
         res = self._post_json(TOKEN_URL, payload=payload)
         return self._store_token_response(res, fallback_refresh_token=refresh_token)
@@ -198,7 +281,6 @@ class BhoonidhiAuth:
         now = time.time()
         record = {
             "schema_version": 1,
-            "user_id": self.settings.bhoonidhi_username,
             "access_token": str(access_token),
             "refresh_token": str(refresh_token) if refresh_token else None,
             "expires_at": now + expires,
@@ -219,15 +301,9 @@ class BhoonidhiAuth:
                 raw = response.read()
                 return json.loads(raw.decode("utf-8"))
         except HTTPError as exc:
-            msg = f"HTTP {exc.code}"
-            try:
-                detail = exc.read().decode("utf-8", errors="replace")[:300]
-                msg += f": {_redact(detail, self._secrets)}"
-            except Exception:
-                pass
-            raise BhoonidhiHTTPError(exc.code, msg) from exc
-        except Exception as exc:
-            raise BhoonidhiError(f"Network error: {_redact(str(exc), self._secrets)}") from exc
+            raise BhoonidhiHTTPError(exc.code, f"Authentication failed: HTTP {exc.code}") from None
+        except (URLError, OSError, ValueError):
+            raise BhoonidhiError("Authentication network/response error") from None
 
 
 class BhoonidhiClient:
@@ -250,6 +326,8 @@ class BhoonidhiClient:
         payload: Optional[Dict[str, Any]] = None,
         attempts: int = DEFAULT_ATTEMPTS,
     ) -> Dict[str, Any]:
+        if urlsplit(url).scheme != "https" or urlsplit(url).netloc != urlsplit(API_ROOT).netloc:
+            raise BhoonidhiError("Catalogue pagination must stay on the official API origin")
         token = self.auth.get_access_token()
         body = json.dumps(payload).encode("utf-8") if payload is not None else None
         delay = 1.0
@@ -273,22 +351,23 @@ class BhoonidhiClient:
                     # Token might have been revoked; force refresh and retry
                     token = self.auth.get_access_token(force_refresh=True)
                     continue
-                if exc.code == 404:
-                    # Live API returns 404 when no results match
-                    return {"type": "FeatureCollection", "features": [], "links": []}
                 if exc.code in {408, 429, 500, 502, 503, 504} and attempt + 1 < attempts:
                     retry_header = exc.headers.get("Retry-After") if exc.headers else None
-                    wait_time = float(retry_header) if retry_header else delay
+                    wait_time = retry_delay(retry_header, delay)
                     time.sleep(wait_time)
                     delay = min(delay * 2.0, MAX_RETRY_DELAY_SECONDS)
                     continue
-                raise BhoonidhiHTTPError(exc.code, f"Request failed: HTTP {exc.code}") from exc
+                raise BhoonidhiHTTPError(
+                    exc.code, f"Request failed: HTTP {exc.code}"
+                ) from None
             except (URLError, TimeoutError, OSError) as exc:
                 if attempt + 1 < attempts:
                     time.sleep(delay)
                     delay = min(delay * 2.0, MAX_RETRY_DELAY_SECONDS)
                     continue
-                raise BhoonidhiError(f"Network error after {attempts} attempts: {exc}") from exc
+                raise BhoonidhiError(
+                    f"Catalogue network error after {attempts} attempts"
+                ) from None
 
         raise BhoonidhiError("Retry loop exceeded unexpectedly.")
 
@@ -305,27 +384,151 @@ class BhoonidhiClient:
         """Execute a single STAC search request."""
         return self._authenticated_request(SEARCH_URL, method="POST", payload=payload)
 
+    def download_product(
+        self,
+        product_id: str,
+        collection: str,
+        destination: Path,
+        attempts: int = DEFAULT_ATTEMPTS,
+        max_bytes: int = 4 * 1024**3,
+    ) -> Dict[str, Any]:
+        """Stream, hash and CRC-check one product, publishing without overwrite."""
+        for identifier in (product_id, collection):
+            if not isinstance(identifier, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", identifier):
+                raise ValueError("Invalid product or collection identifier")
+        if not 1 <= attempts <= 5 or max_bytes <= 0:
+            raise ValueError("Invalid download attempt/byte budget")
+        destination = external_path(Path(destination))
+        if destination.exists():
+            raise FileExistsError("Archive already exists; verify it rather than overwriting")
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        query = urlencode({"id": product_id, "collection": collection})
+        url = f"{DOWNLOAD_URL}?{query}"
+        delay = 1.0
+
+        for attempt in range(attempts):
+            partial = None
+            token = self.auth.get_access_token()
+            request = Request(
+                url,
+                headers={
+                    "Accept": "application/octet-stream, application/zip",
+                    "Authorization": f"Bearer {token}",
+                },
+                method="GET",
+            )
+            try:
+                with urlopen(request, timeout=max(DEFAULT_TIMEOUT, 120)) as response:
+                    content_type = str(response.headers.get("Content-Type") or "").lower()
+                    if "json" in content_type or "text/html" in content_type:
+                        raise BhoonidhiError(
+                            "Download endpoint returned metadata/error content instead of an archive"
+                        )
+                    raw_size = response.headers.get("Content-Length")
+                    expected_size = int(raw_size) if raw_size and raw_size.isdigit() else None
+                    if expected_size is not None and expected_size > max_bytes:
+                        raise BhoonidhiError("Product exceeds the per-archive byte budget")
+                    if shutil.disk_usage(destination.parent).free < (expected_size or max_bytes) + 1024**3:
+                        raise BhoonidhiError("Insufficient free storage for the bounded download")
+                    hasher = hashlib.sha256()
+                    total_bytes = 0
+                    started = time.monotonic()
+                    fd, temporary = tempfile.mkstemp(prefix=".download-", suffix=".part", dir=destination.parent)
+                    partial = Path(temporary)
+                    with os.fdopen(fd, "wb") as output:
+                        while True:
+                            chunk = response.read(DOWNLOAD_CHUNK_SIZE)
+                            if not chunk:
+                                break
+                            total_bytes += len(chunk)
+                            if total_bytes > max_bytes or time.monotonic() - started > 1800:
+                                raise BhoonidhiError("Archive exceeded byte/time budget")
+                            output.write(chunk)
+                            hasher.update(chunk)
+                        output.flush()
+                        os.fsync(output.fileno())
+                    if expected_size is not None and total_bytes != expected_size:
+                        raise BhoonidhiError("Archive size does not match Content-Length")
+                    try:
+                        with zipfile.ZipFile(partial) as archive:
+                            if not archive.infolist() or archive.testzip() is not None:
+                                raise BhoonidhiError("Archive CRC validation failed")
+                    except zipfile.BadZipFile:
+                        raise BhoonidhiError("Download is not a valid ZIP archive") from None
+                    # link() is atomic and refuses an existing destination, unlike replace().
+                    os.link(partial, destination)
+                    return {
+                        "product_id": product_id,
+                        "collection": collection,
+                        "destination": str(destination),
+                        "size_bytes": total_bytes,
+                        "sha256": hasher.hexdigest(),
+                        "integrity_ok": True,
+                        "checksum_source": "local_stream_sha256_not_provider_checksum",
+                        "downloaded_at_utc": datetime.now(timezone.utc).isoformat(),
+                    }
+            except HTTPError as exc:
+                if exc.code == 401 and attempt == 0:
+                    self.auth.get_access_token(force_refresh=True)
+                    continue
+                if exc.code in {412, 429, 500, 502, 503, 504} and attempt + 1 < attempts:
+                    retry_after = exc.headers.get("Retry-After") if exc.headers else None
+                    time.sleep(retry_delay(retry_after, delay))
+                    delay = min(delay * 2.0, MAX_RETRY_DELAY_SECONDS)
+                    continue
+                raise BhoonidhiHTTPError(
+                    exc.code,
+                    f"Product download failed for {product_id}: HTTP {exc.code}",
+                ) from None
+            except FileExistsError:
+                raise
+            except (URLError, TimeoutError, IncompleteRead, ConnectionError):
+                if attempt + 1 < attempts:
+                    time.sleep(delay)
+                    delay = min(delay * 2.0, MAX_RETRY_DELAY_SECONDS)
+                    continue
+                raise BhoonidhiError(
+                    f"Product download network error after {attempts} attempts"
+                ) from None
+            finally:
+                if partial is not None:
+                    partial.unlink(missing_ok=True)
+
+        raise BhoonidhiError("Product download retry loop exceeded unexpectedly")
+
     def search_bounded(
         self,
         payload: Dict[str, Any],
         max_pages: int = 50,
     ) -> Dict[str, Any]:
         """Search STAC catalogue following pagination up to max_pages."""
+        if max_pages < 1:
+            raise ValueError("max_pages must be positive")
         features: List[Dict[str, Any]] = []
         links: List[Dict[str, Any]] = []
+        page_counts: List[int] = []
         current_payload: Optional[Dict[str, Any]] = dict(payload)
         current_url = SEARCH_URL
         current_method = "POST"
         pages = 0
+        next_link_seen = False
 
         while pages < max_pages:
+            # A 404 is an API/error response, not evidence of an empty
+            # catalogue. Empty searches should be returned as a normal STAC
+            # FeatureCollection by the service.
             res = self._authenticated_request(
-                current_url, method=current_method, payload=current_payload
+                current_url,
+                method=current_method,
+                payload=current_payload,
             )
+            if not isinstance(res, dict) or not isinstance(res.get("features"), list):
+                raise BhoonidhiError("Search did not return a STAC feature list; not an empty result")
             page_feats = res.get("features", [])
             features.extend(page_feats)
             page_links = res.get("links", [])
             links.extend(page_links)
+            page_counts.append(len(page_feats))
             pages += 1
 
             # Find next page link
@@ -335,13 +538,20 @@ class BhoonidhiClient:
                     next_link = l
                     break
 
-            if not next_link or not next_link.get("href"):
+            next_link_seen = bool(next_link and next_link.get("href"))
+            if not next_link_seen:
                 break
 
             href = next_link["href"]
             current_url = urljoin(f"{API_ROOT}/", href)
             current_method = str(next_link.get("method", "GET")).upper()
-            current_payload = next_link.get("body") if current_method == "POST" else None
+            if current_method not in {"GET", "POST"}:
+                raise BhoonidhiError("Unsupported pagination method")
+            if current_method == "POST":
+                body = next_link.get("body") or {}
+                current_payload = {**(current_payload or payload), **body} if next_link.get("merge") else body
+            else:
+                current_payload = None
 
         return {
             "type": "FeatureCollection",
@@ -349,10 +559,14 @@ class BhoonidhiClient:
             "links": links,
             "audit": {
                 "pages_fetched": pages,
+                "page_feature_counts": page_counts,
                 "total_features": len(features),
+                "pagination_capped": pages >= max_pages and next_link_seen,
+                "complete": not next_link_seen,
                 "queried_at": datetime.now(timezone.utc).isoformat(),
             },
         }
+
 
     def search_collection(
         self,
@@ -361,34 +575,70 @@ class BhoonidhiClient:
         start_date: str,
         end_date: str,
         max_pages: int = 50,
+        limit: int = 500,
+        online_only: bool = False,
     ) -> Dict[str, Any]:
-        """Search with automatic date chunking (max 365 days per chunk)."""
-        dt_start = datetime.fromisoformat(start_date.replace("Z", "+00:00"))
-        dt_end = datetime.fromisoformat(end_date.replace("Z", "+00:00"))
-        if dt_start.tzinfo is None:
-            dt_start = dt_start.replace(tzinfo=timezone.utc)
-        if dt_end.tzinfo is None:
-            dt_end = dt_end.replace(tzinfo=timezone.utc)
+        """Search with bounded date chunking and optional ``Online = Y``.
+
+        Bhoonidhi documents a maximum search ``limit`` of 500 and a search
+        rate limit of three requests per second. The client therefore caps the
+        requested page size, follows STAC pagination only up to ``max_pages``,
+        and spaces requests through :meth:`_throttle`.
+        """
+        dt_start = _parse_query_datetime(start_date)
+        dt_end = _parse_query_datetime(end_date, end_of_day=True)
+        if dt_end < dt_start:
+            raise ValueError(f"end_date precedes start_date: {start_date} > {end_date}")
+
+        safe_limit = max(1, min(int(limit), 500))
 
         all_features_by_id: Dict[str, Dict[str, Any]] = {}
+        chunks: List[Dict[str, Any]] = []
         cursor = dt_start
 
         while cursor <= dt_end:
-            chunk_end = min(dt_end, cursor + timedelta(days=MAX_API_DATE_RANGE_DAYS - 1))
+            chunk_end = min(
+                dt_end,
+                cursor + timedelta(days=MAX_API_DATE_RANGE_DAYS) - timedelta(seconds=1),
+            )
             chunk_iso = (
                 f"{cursor.strftime('%Y-%m-%dT%H:%M:%SZ')}/{chunk_end.strftime('%Y-%m-%dT%H:%M:%SZ')}"
             )
-            payload = {
+            payload: Dict[str, Any] = {
                 "collections": collections,
                 "bbox": bbox,
                 "datetime": chunk_iso,
+                "limit": safe_limit,
             }
+            if online_only:
+                payload.update(
+                    {
+                        "filter": {
+                            "args": [{"property": "Online"}, "Y"],
+                            "op": "eq",
+                        },
+                        "filter-lang": "cql2-json",
+                    }
+                )
             logger.info("Querying Bhoonidhi chunk: %s for %s", chunk_iso, collections)
             res = self.search_bounded(payload, max_pages=max_pages)
-            for feat in res.get("features", []):
+            chunk_features = res.get("features", [])
+            for feat in chunk_features:
                 fid = feat.get("id") or str(feat)
                 all_features_by_id[fid] = feat
-            cursor = chunk_end + timedelta(days=1)
+            chunks.append(
+                {
+                    "datetime": chunk_iso,
+                    "collections": list(collections),
+                    "online_only": online_only,
+                    "limit": safe_limit,
+                    "pages_fetched": res.get("audit", {}).get("pages_fetched"),
+                    "page_feature_counts": res.get("audit", {}).get("page_feature_counts", []),
+                    "features_returned": len(chunk_features),
+                    "pagination_capped": res.get("audit", {}).get("pagination_capped", False),
+                }
+            )
+            cursor = chunk_end + timedelta(seconds=1)
 
         return {
             "type": "FeatureCollection",
@@ -397,6 +647,11 @@ class BhoonidhiClient:
                 "collections": collections,
                 "bbox": bbox,
                 "date_range": f"{start_date}/{end_date}",
+                "online_only": online_only,
+                "limit": safe_limit,
+                "max_pages": max_pages,
+                "complete": all(not chunk["pagination_capped"] for chunk in chunks),
+                "chunks": chunks,
                 "total_unique_features": len(all_features_by_id),
                 "queried_at": datetime.now(timezone.utc).isoformat(),
             },
@@ -404,20 +659,21 @@ class BhoonidhiClient:
 
 
 def parse_cloud_status(properties: Dict[str, Any]) -> Tuple[str, Optional[float]]:
-    """Determine cloud cover status from feature properties.
-    
-    Returns (status_label, cloud_percentage_if_known).
-    Per rules: Never label unknown cloud status as cloudy or clear.
+    """Return only an explicitly categorical cloud status.
+
+    Numeric catalogue fields are retained by the audit as raw properties, but
+    they are not converted to percentages or threshold-labelled. Bhoonidhi
+    responses do not establish whether those fields are fractions, percentages,
+    estimates, or quality flags. A status is therefore known only when an
+    explicit categorical value is supplied.
     """
-    for key in ("cloud_cover", "cloud_coverage", "cloud_fraction", "CloudCover"):
-        val = properties.get(key)
-        if val is not None and val != "-NA-":
-            try:
-                num = float(val)
-                label = "clear" if num < 10.0 else ("cloudy" if num > 30.0 else "partly_cloudy")
-                return label, num
-            except ValueError:
-                pass
+    for key in ("cloud_status", "cloud_state", "cloud_condition"):
+        value = properties.get(key)
+        if not isinstance(value, str):
+            continue
+        normalized = value.strip().lower().replace("-", "_").replace(" ", "_")
+        if normalized in {"clear", "cloudy", "partly_cloudy"}:
+            return normalized, None
     return "unknown", None
 
 
