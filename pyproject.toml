@@ -14,7 +14,9 @@ dependencies = [
   "pyproj",
   "shapely",
   "pydantic-settings",
-  "PyYAML"
+  "PyYAML",
+  "pillow>=12.3.0",
+  "opencv-python-headless>=5.0.0.93",
 ]
 
 [tool.setuptools.packages.find]

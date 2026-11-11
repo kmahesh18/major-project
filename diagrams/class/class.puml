@@ -1,0 +1,173 @@
+@startuml
+
+title Core Domain and Model Class Diagram
+left to right direction
+scale max 1440x810
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam titleFontSize 25
+skinparam titleFontStyle bold
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 32
+skinparam ranksep 38
+skinparam ArrowColor #475569
+
+skinparam class {
+  BackgroundColor #EFF6FF
+  BorderColor #2563EB
+  FontColor #0F172A
+}
+skinparam package {
+  BackgroundColor #F8FAFC
+  BorderColor #94A3B8
+  FontColor #0F172A
+}
+
+package "Satellite Data and Quality Control" as DATA {
+  abstract class SatelliteScene {
+    sceneId : String
+    acquisitionDate : Date
+    crs : CRS
+    +validateMetadata()
+  }
+
+  class OpticalScene {
+    bands : RasterStack
+    radiometry : Calibration
+  }
+
+  class SARScene {
+    polarization : String
+    backscatter : Raster
+  }
+
+  class CloudMask {
+    cloudPixels : Mask
+    shadowPixels : Mask
+    validPixels : Mask
+    source : String
+  }
+
+  class ScenePair {
+    target : OpticalScene
+    clearReference : OpticalScene
+    temporalGapDays : Integer
+    registrationError : Float
+    qcStatus : Status
+    +checkEligibility()
+  }
+
+  class DatasetSplit {
+    trainGroups : List
+    validationGroups : List
+    testGroups : List
+    +checkLeakage()
+  }
+
+  SatelliteScene <|-- OpticalScene
+  SatelliteScene <|-- SARScene
+  OpticalScene "1" -- "0..1" CloudMask : associated mask
+  ScenePair "1" --> "1" OpticalScene : cloudy target
+  ScenePair "1" --> "1" OpticalScene : clear reference
+  ScenePair "0..*" --> "0..1" SARScene : auxiliary modality
+  DatasetSplit o-- "1..*" ScenePair : groups pairs
+
+  OpticalScene -[hidden]right- SARScene
+  CloudMask -[hidden]down- ScenePair
+}
+
+package "Reconstruction Model" as MODEL {
+  class GeoPreprocessor {
+    +calibrate()
+    +alignToTargetGrid()
+    +normalize()
+  }
+
+  class ModalityEncoders {
+    +encodeOptical()
+    +encodeHistory()
+    +encodeSAR()
+  }
+
+  class FeatureFusion {
+    +fuseFeatures()
+  }
+
+  class ConditionalDiffusionModel {
+    timesteps : Integer
+    noiseSchedule : Schedule
+    +denoise()
+    +reconstruct()
+  }
+
+  class Reconstruction {
+    image : Raster
+    georeference : Metadata
+    +exportGeoTIFF()
+  }
+
+  GeoPreprocessor ..> SatelliteScene : prepares
+  GeoPreprocessor ..> CloudMask : aligns
+  ModalityEncoders --> FeatureFusion
+  FeatureFusion --> ConditionalDiffusionModel
+  ConditionalDiffusionModel --> Reconstruction
+
+  GeoPreprocessor -[hidden]down- ModalityEncoders
+  ModalityEncoders -[hidden]down- FeatureFusion
+}
+
+package "Training and Evaluation" as EXP {
+  class TrainingRun {
+    epochs : Integer
+    lossHistory : Series
+    +train()
+    +selectCheckpoint()
+  }
+
+  class ReconstructionLoss {
+    +computePixelLoss()
+    +computeSpectralLoss()
+  }
+
+  class ModelCheckpoint {
+    weights : File
+    config : File
+    +load()
+    +save()
+  }
+
+  class EvaluationReport {
+    psnr : Float
+    ssim : Float
+    lpips : Float
+    sam : Float
+    ndviError : Float
+  }
+
+  TrainingRun ..> DatasetSplit : uses
+  TrainingRun ..> ConditionalDiffusionModel : optimizes
+  TrainingRun --> ReconstructionLoss : computes
+  TrainingRun --> ModelCheckpoint : saves selected weights
+  ModelCheckpoint ..> ConditionalDiffusionModel : loads weights
+  EvaluationReport ..> Reconstruction : evaluates
+  EvaluationReport ..> OpticalScene : clear reference
+
+  TrainingRun -[hidden]down- ReconstructionLoss
+  ReconstructionLoss -[hidden]down- ModelCheckpoint
+}
+
+' These invisible guides encourage three readable, side-by-side domains.
+ScenePair -[hidden]right- GeoPreprocessor
+ConditionalDiffusionModel -[hidden]right- TrainingRun
+
+note bottom of ConditionalDiffusionModel
+Proposed multimodal model. Encoders and fusion are conceptual
+until validated multimodal training data is approved.
+end note
+
+@enduml

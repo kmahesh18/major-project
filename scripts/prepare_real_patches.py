@@ -49,21 +49,71 @@ def calibration(scene: dict, member: str) -> tuple[float, float, str]:
     return scale, offset, str(unit)
 
 
-def read_mask(path: Path, shape: tuple[int, int], transform, crs, window: Window | None = None) -> np.ndarray:
-    with rasterio.open(path) as src:
-        destination = np.full(shape, 255, dtype=np.uint8)
-        if window is not None and src.crs == crs and tuple(src.transform) == tuple(transform):
-            destination = src.read(1, window=window, out_shape=shape, resampling=Resampling.nearest).astype(np.uint8)
-        else:
-            reproject(source=rasterio.band(src, 1), destination=destination,
-                      src_transform=src.transform, src_crs=src.crs,
-                      dst_transform=transform, dst_crs=crs, resampling=Resampling.nearest)
-        return destination
+def read_mask_window(src, shape: tuple[int, int], dst_transform, dst_crs, window: Window | None = None) -> np.ndarray:
+    destination = np.full(shape, 255, dtype=np.uint8)
+    if window is not None and src.crs == dst_crs and tuple(src.transform) == tuple(dst_transform):
+        return src.read(1, window=window, out_shape=shape, resampling=Resampling.nearest).astype(np.uint8)
+    bounds = rasterio.transform.array_bounds(shape[0], shape[1], dst_transform)
+    ref_window = rasterio.windows.from_bounds(*bounds, transform=src.transform)
+    c0 = max(0, int(np.floor(ref_window.col_off)))
+    r0 = max(0, int(np.floor(ref_window.row_off)))
+    c1 = min(src.width, int(np.ceil(ref_window.col_off + ref_window.width)))
+    r1 = min(src.height, int(np.ceil(ref_window.row_off + ref_window.height)))
+    if c1 > c0 and r1 > r0:
+        sub_w = Window(c0, r0, c1 - c0, r1 - r0)
+        sub_tr = rasterio.windows.transform(sub_w, src.transform)
+        sub_data = src.read(1, window=sub_w).astype(np.uint8)
+        reproject(
+            source=sub_data,
+            destination=destination,
+            src_transform=sub_tr,
+            src_crs=src.crs,
+            dst_transform=dst_transform,
+            dst_crs=dst_crs,
+            resampling=Resampling.nearest,
+            src_nodata=src.nodata,
+            dst_nodata=255,
+        )
+    return destination
 
 
 def read_calibrated(src, window: Window, scale: float, offset: float) -> np.ndarray:
     values = src.read(1, window=window, masked=True).astype(np.float32)
     return np.asarray(values.filled(np.nan), dtype=np.float32) * scale + offset
+
+
+def read_reference_reprojected(
+    src,
+    dst_shape: tuple[int, int],
+    dst_transform,
+    dst_crs,
+    scale: float,
+    offset: float,
+) -> np.ndarray:
+    bounds = rasterio.transform.array_bounds(dst_shape[0], dst_shape[1], dst_transform)
+    ref_window = rasterio.windows.from_bounds(*bounds, transform=src.transform)
+    c0 = max(0, int(np.floor(ref_window.col_off)))
+    r0 = max(0, int(np.floor(ref_window.row_off)))
+    c1 = min(src.width, int(np.ceil(ref_window.col_off + ref_window.width)))
+    r1 = min(src.height, int(np.ceil(ref_window.row_off + ref_window.height)))
+    destination = np.full(dst_shape, np.nan, dtype=np.float32)
+    if c1 > c0 and r1 > r0:
+        sub_w = Window(c0, r0, c1 - c0, r1 - r0)
+        sub_tr = rasterio.windows.transform(sub_w, src.transform)
+        values = src.read(1, window=sub_w, masked=True).astype(np.float32)
+        sub_data = np.asarray(values.filled(np.nan), dtype=np.float32)
+        reproject(
+            source=sub_data,
+            destination=destination,
+            src_transform=sub_tr,
+            src_crs=src.crs,
+            dst_transform=dst_transform,
+            dst_crs=dst_crs,
+            resampling=Resampling.bilinear,
+            src_nodata=src.nodata,
+            dst_nodata=np.nan,
+        )
+    return destination * scale + offset
 
 
 def main() -> int:
@@ -114,28 +164,42 @@ def main() -> int:
             raise ValueError(f"Mask files missing for accepted pair {pair['pair_id']}")
         target_archive = external_path(Path(target["archive_path"]))
         reference_archive = external_path(Path(reference["archive_path"]))
-        with rasterio.open(archive_member(target_archive, members[0])) as first:
+        tgt_calibs = [calibration(target, m) for m in members]
+        ref_calibs = [calibration(reference, m) for m in reference_members]
+        with (
+            rasterio.open(archive_member(target_archive, members[0])) as first,
+            rasterio.open(archive_member(target_archive, members[1])) as tgt_m1,
+            rasterio.open(archive_member(target_archive, members[2])) as tgt_m2,
+            rasterio.open(archive_member(reference_archive, reference_members[0])) as ref_m0,
+            rasterio.open(archive_member(reference_archive, reference_members[1])) as ref_m1,
+            rasterio.open(archive_member(reference_archive, reference_members[2])) as ref_m2,
+            rasterio.open(target_mask) as tgt_mask_src,
+            rasterio.open(reference_mask) as ref_mask_src,
+        ):
+            tgt_srcs = [first, tgt_m1, tgt_m2]
+            ref_srcs = [ref_m0, ref_m1, ref_m2]
             windows = [Window(x, y, args.patch_size, args.patch_size)
                        for y in range(0, first.height - args.patch_size + 1, args.stride)
                        for x in range(0, first.width - args.patch_size + 1, args.stride)]
             for number, window in enumerate(windows):
                 dst_transform = window_transform(window, first.transform)
-                optical, reference_array = [], []
-                for target_member, reference_member in zip(members, reference_members):
-                    target_scale, target_offset, _ = calibration(target, target_member)
-                    reference_scale, reference_offset, _ = calibration(reference, reference_member)
-                    with rasterio.open(archive_member(target_archive, target_member)) as src:
-                        optical.append(read_calibrated(src, window, target_scale, target_offset))
-                    destination = np.full((args.patch_size, args.patch_size), np.nan, dtype=np.float32)
-                    with rasterio.open(archive_member(reference_archive, reference_member)) as src:
-                        reproject(source=rasterio.band(src, 1), destination=destination,
-                                  src_transform=src.transform, src_crs=src.crs,
-                                  dst_transform=dst_transform, dst_crs=first.crs,
-                                  resampling=Resampling.bilinear,
-                                  src_nodata=src.nodata, dst_nodata=np.nan)
-                    reference_array.append(destination * reference_scale + reference_offset)
-                target_mask_array = read_mask(target_mask, (args.patch_size, args.patch_size), dst_transform, first.crs, window)
-                reference_mask_array = read_mask(reference_mask, (args.patch_size, args.patch_size), dst_transform, first.crs)
+                optical = [
+                    read_calibrated(tgt_srcs[ch], window, tgt_calibs[ch][0], tgt_calibs[ch][1])
+                    for ch in range(3)
+                ]
+                reference_array = [
+                    read_reference_reprojected(
+                        ref_srcs[ch],
+                        (args.patch_size, args.patch_size),
+                        dst_transform,
+                        first.crs,
+                        ref_calibs[ch][0],
+                        ref_calibs[ch][1],
+                    )
+                    for ch in range(3)
+                ]
+                target_mask_array = read_mask_window(tgt_mask_src, (args.patch_size, args.patch_size), dst_transform, first.crs, window)
+                reference_mask_array = read_mask_window(ref_mask_src, (args.patch_size, args.patch_size), dst_transform, first.crs)
                 target_stack, reference_stack = np.stack(optical), np.stack(reference_array)
                 valid = (reference_mask_array == 0) & np.isin(target_mask_array, KNOWN_INPUT_CLASSES)
                 valid &= np.isfinite(target_stack).all(axis=0) & np.isfinite(reference_stack).all(axis=0)
@@ -144,8 +208,10 @@ def main() -> int:
                 norm_optical, norm_reference = [], []
                 for channel, (opt, ref) in enumerate(zip(target_stack, reference_stack)):
                     mean, std = float(stats["mean"][channel]), float(stats["std"][channel])
-                    norm_optical.append(np.clip((opt - mean) / (3.0 * std) + 0.5, 0.0, 1.0))
-                    norm_reference.append(np.clip((ref - mean) / (3.0 * std) + 0.5, 0.0, 1.0))
+                    norm_opt = np.clip((opt - mean) / (3.0 * std) + 0.5, 0.0, 1.0)
+                    norm_ref = np.clip((ref - mean) / (3.0 * std) + 0.5, 0.0, 1.0)
+                    norm_optical.append(np.nan_to_num(norm_opt, nan=0.0))
+                    norm_reference.append(np.nan_to_num(norm_ref, nan=0.0))
                 patch_id = f"{pair['pair_id']}_{args.split_name}_{number:06d}"
                 patch = root / patch_id
                 if patch.exists():

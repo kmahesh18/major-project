@@ -2,7 +2,7 @@
 
 A compact research codebase for investigating cloud removal and land-feature reconstruction in Resourcesat-2A LISS-IV imagery using temporal optical context and SAR structural cues.
 
-**Status:** bounded catalogue/download/archive-QC pipeline implemented; a close optical pair is downloaded and inspected, while real-cloud training remains gated by evidence.
+**Status:** bounded catalogue/download/archive-QC pipeline implemented; 13 raw archives are inventoried, the Phase-2 Assam fallback pair is explicitly rejected by full-resolution QC, and real-cloud training remains gated by mask review and registration evidence.
 
 ## Research goal
 
@@ -15,7 +15,7 @@ The project will evaluate whether each additional modality helps. It will not as
 
 ## Critical data finding
 
-The Assam archive-QC inventory contains the original six products plus one newly downloaded LISS-IV product. The close optical pair (`RAF19OCT2024...GTDB`, `RAF06DEC2024...GTDB`) passed ZIP CRC and local SHA-256 verification and has about 99% reported-footprint overlap. Both sidecars report `CloudPercent=-NA-`; neither archive contains a verified cloud mask. Exploratory phase-correlation windows exceed the allowed shift bound, and stable-feature residual registration has not been measured. Calibration coefficients are retained as evidence, with physical units/conversion still unresolved. GDAL reports a LISS-IV CRS-definition mismatch. No sample is accepted for supervised training.
+The current archive-QC inventory contains 10 LISS-IV optical archives and 3 EOS-04 SAR archives. The Phase-2 Assam fallback pair (`RAF29APR2025...GTDB`, `RAF12MAR2025...GTDB`) passed local SHA-256/ZIP extraction, metadata, radiometry, and temporal checks, but its reference failed the clear-reference cloud gate and its registration failed the required inlier/phase-correlation thresholds; it is recorded as `REJECTED` in the master lifecycle manifest. The Kerala and Chilika independent-download attempts returned HTTP 500. The historical Assam and Chilika pair artifacts are retained, but current lifecycle manifests mark them unresolved/rejected because masks are heuristic and registration evidence is not uniformly sufficient. No real-cloud training is authorized until those evidence discrepancies are resolved.
 
 ## Research principles
 

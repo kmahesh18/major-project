@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="648.8349px" preserveAspectRatio="none" style="width:1424px;height:648px;" version="1.1" viewBox="0 0 1424 648" width="1424.0972px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="Arial" font-size="18.2882" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="597.9459" x="421.0271" y="19.5501">Deployment Diagram - LISS-IV SAR-Optical Research Environment</text><!--MD5=[e441db85f5053e408ff6802c2180bfaa]
+cluster WS--><polygon fill="#F8FAFC" points="197.9901,94.881,205.9415,86.9296,655.196,86.9296,655.196,287.305,647.2446,295.2565,197.9901,295.2565,197.9901,94.881" style="stroke: #64748B; stroke-width: 1.1927112092766428;"/><line style="stroke: #64748B; stroke-width: 1.1927112092766428;" x1="647.2446" x2="654.4009" y1="94.881" y2="87.7247"/><line style="stroke: #64748B; stroke-width: 1.1927112092766428;" x1="197.9901" x2="647.2446" y1="94.881" y2="94.881"/><line style="stroke: #64748B; stroke-width: 1.1927112092766428;" x1="647.2446" x2="647.2446" y1="94.881" y2="295.2565"/><text fill="#0F172A" font-family="Arial" font-size="10.3368" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="116.0906" x="365.3672" y="108.3165">Research Workstation</text><text fill="#0F172A" font-family="Arial" font-size="10.3368" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="75.5384" x="385.6433" y="122.3953">Linux / Python</text><!--MD5=[3ba2d20e6fb43047b7cc659ffea75a8c]
+cluster CATALOGUE--><polygon fill="#F8FAFC" points="502.529,335.0135,510.4804,327.0621,663.9426,327.0621,663.9426,453.4895,655.9912,461.4409,502.529,461.4409,502.529,335.0135" style="stroke: #64748B; stroke-width: 1.1927112092766428;"/><line style="stroke: #64748B; stroke-width: 1.1927112092766428;" x1="655.9912" x2="663.1474" y1="335.0135" y2="327.8572"/><line style="stroke: #64748B; stroke-width: 1.1927112092766428;" x1="502.529" x2="655.9912" y1="335.0135" y2="335.0135"/><line style="stroke: #64748B; stroke-width: 1.1927112092766428;" x1="655.9912" x2="655.9912" y1="335.0135" y2="461.4409"/><text fill="#0F172A" font-family="Arial" font-size="10.3368" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="84.2849" x="537.9128" y="348.449">External Service</text><text fill="#0F172A" font-family="Arial" font-size="10.3368" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="87.4655" x="536.3225" y="362.5278">Bhoonidhi / ISRO</text><!--MD5=[074b7eafd945fe06d32d23ab7cefcdbf]
+cluster STORE--><polygon fill="#F8FAFC" points="779.238,385.1074,787.1894,377.156,1406.6041,377.156,1406.6041,494.0417,1398.6527,501.9931,779.238,501.9931,779.238,385.1074" style="stroke: #64748B; stroke-width: 1.1927112092766428;"/><line style="stroke: #64748B; stroke-width: 1.1927112092766428;" x1="1398.6527" x2="1405.8089" y1="385.1074" y2="377.9511"/><line style="stroke: #64748B; stroke-width: 1.1927112092766428;" x1="779.238" x2="1398.6527" y1="385.1074" y2="385.1074"/><line style="stroke: #64748B; stroke-width: 1.1927112092766428;" x1="1398.6527" x2="1398.6527" y1="385.1074" y2="501.9931"/><text fill="#0F172A" font-family="Arial" font-size="10.3368" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="103.3683" x="1038.0563" y="398.5429">Local NVMe Storage</text><!--MD5=[5f25ba10a24150932d658072f2daa9d1]
+cluster GPU--><polygon fill="#F8FAFC" points="946.2176,541.7501,954.169,533.7987,1145.7979,533.7987,1145.7979,631.601,1137.8465,639.5524,946.2176,639.5524,946.2176,541.7501" style="stroke: #64748B; stroke-width: 1.1927112092766428;"/><line style="stroke: #64748B; stroke-width: 1.1927112092766428;" x1="1137.8465" x2="1145.0028" y1="541.7501" y2="534.5938"/><line style="stroke: #64748B; stroke-width: 1.1927112092766428;" x1="946.2176" x2="1137.8465" y1="541.7501" y2="541.7501"/><line style="stroke: #64748B; stroke-width: 1.1927112092766428;" x1="1137.8465" x2="1137.8465" y1="541.7501" y2="639.5524"/><text fill="#0F172A" font-family="Arial" font-size="10.3368" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="139.1496" x="973.2523" y="555.1856">Optional Remote GPU Host</text><!--MD5=[d3ef473a5067122b9254af2bc2f25065]
+entity QC--><rect fill="#EFF6FF" height="46.4458" style="stroke: #2563EB; stroke-width: 1.1927112092766428;" width="113.7051" x="218.2662" y="213.9851"/><polygon fill="#EFF6FF" points="318.4539,217.9608,318.4539,229.0928,327.9956,229.0928,327.9956,222.7317,323.2247,217.9608,318.4539,217.9608" style="stroke: #2563EB; stroke-width: 1.1927112092766428;"/><line style="stroke: #2563EB; stroke-width: 1.1927112092766428;" x1="323.2247" x2="323.2247" y1="217.9608" y2="222.7317"/><line style="stroke: #2563EB; stroke-width: 1.1927112092766428;" x1="327.9956" x2="323.2247" y1="222.7317" y2="222.7317"/><text fill="#0F172A" font-family="Arial" font-size="10.3368" lengthAdjust="spacingAndGlyphs" textLength="89.8509" x="226.2176" y="235.372">QC and Acquisition</text><text fill="#0F172A" font-family="Arial" font-size="10.3368" lengthAdjust="spacingAndGlyphs" textLength="31.8056" x="226.2176" y="249.4508">Scripts</text><!--MD5=[ff6d5c636287c67c4c48d05649eadc88]
+entity RUNNER--><rect fill="#EFF6FF" height="46.4458" style="stroke: #2563EB; stroke-width: 1.1927112092766428;" width="116.0906" x="217.0734" y="140.037"/><polygon fill="#EFF6FF" points="319.6466,144.0127,319.6466,155.1447,329.1883,155.1447,329.1883,148.7836,324.4174,144.0127,319.6466,144.0127" style="stroke: #2563EB; stroke-width: 1.1927112092766428;"/><line style="stroke: #2563EB; stroke-width: 1.1927112092766428;" x1="324.4174" x2="324.4174" y1="144.0127" y2="148.7836"/><line style="stroke: #2563EB; stroke-width: 1.1927112092766428;" x1="329.1883" x2="324.4174" y1="148.7836" y2="148.7836"/><text fill="#0F172A" font-family="Arial" font-size="10.3368" lengthAdjust="spacingAndGlyphs" textLength="92.2363" x="225.0248" y="161.4239">Inference / Training</text><text fill="#0F172A" font-family="Arial" font-size="10.3368" lengthAdjust="spacingAndGlyphs" textLength="34.9862" x="225.0248" y="175.5027">Runner</text><!--MD5=[5cd93a20fafb8f7a0c6921dba9459991]
+entity GEO--><rect fill="#EFF6FF" height="32.367" style="stroke: #2563EB; stroke-width: 1.1927112092766428;" width="97.8023" x="534.3346" y="213.8738"/><polygon fill="#EFF6FF" points="618.6195,217.8495,618.6195,228.9815,628.1612,228.9815,628.1612,222.6203,623.3904,217.8495,618.6195,217.8495" style="stroke: #2563EB; stroke-width: 1.1927112092766428;"/><line style="stroke: #2563EB; stroke-width: 1.1927112092766428;" x1="623.3904" x2="623.3904" y1="217.8495" y2="222.6203"/><line style="stroke: #2563EB; stroke-width: 1.1927112092766428;" x1="628.1612" x2="623.3904" y1="222.6203" y2="222.6203"/><text fill="#0F172A" font-family="Arial" font-size="10.3368" lengthAdjust="spacingAndGlyphs" textLength="73.9481" x="542.286" y="235.2607">Rasterio / GDAL</text><!--MD5=[80d6f04223bf4f348ae1a829bcb8355a]
+entity TORCH--><rect fill="#EFF6FF" height="32.367" style="stroke: #2563EB; stroke-width: 1.1927112092766428;" width="105.7537" x="530.3589" y="150.2625"/><polygon fill="#EFF6FF" points="622.5953,154.2382,622.5953,165.3702,632.1369,165.3702,632.1369,159.0091,627.3661,154.2382,622.5953,154.2382" style="stroke: #2563EB; stroke-width: 1.1927112092766428;"/><line style="stroke: #2563EB; stroke-width: 1.1927112092766428;" x1="627.3661" x2="627.3661" y1="154.2382" y2="159.0091"/><line style="stroke: #2563EB; stroke-width: 1.1927112092766428;" x1="632.1369" x2="627.3661" y1="159.0091" y2="159.0091"/><text fill="#0F172A" font-family="Arial" font-size="10.3368" lengthAdjust="spacingAndGlyphs" textLength="81.8995" x="538.3103" y="171.6494">PyTorch Runtime</text><!--MD5=[d2802651bcaeb725f2c130c1a78870d1]
+entity PRODUCTS--><rect fill="#EFF6FF" height="46.4458" style="stroke: #2563EB; stroke-width: 1.1927112092766428;" width="123.2468" x="521.6124" y="396.0724"/><polygon fill="#EFF6FF" points="631.3418,400.0481,631.3418,411.18,640.8835,411.18,640.8835,404.8189,636.1126,400.0481,631.3418,400.0481" style="stroke: #2563EB; stroke-width: 1.1927112092766428;"/><line style="stroke: #2563EB; stroke-width: 1.1927112092766428;" x1="636.1126" x2="636.1126" y1="400.0481" y2="404.8189"/><line style="stroke: #2563EB; stroke-width: 1.1927112092766428;" x1="640.8835" x2="636.1126" y1="404.8189" y2="404.8189"/><text fill="#0F172A" font-family="Arial" font-size="10.3368" lengthAdjust="spacingAndGlyphs" textLength="99.3926" x="529.5638" y="417.4593">Scene Catalogue and</text><text fill="#0F172A" font-family="Arial" font-size="10.3368" lengthAdjust="spacingAndGlyphs" textLength="93.8266" x="529.5638" y="431.538">Product Downloads</text><!--MD5=[26aac14b09b035a8af344418b3f8345a]
+entity RAW--><path d="M798.3214,423.9023 C798.3214,415.9509 850.4031,415.9509 850.4031,415.9509 C850.4031,415.9509 902.4848,415.9509 902.4848,423.9023 L902.4848,459.2161 C902.4848,467.1675 850.4031,467.1675 850.4031,467.1675 C850.4031,467.1675 798.3214,467.1675 798.3214,459.2161 L798.3214,423.9023 " fill="#DCFCE7" style="stroke: #16A34A; stroke-width: 1.1927112092766428;"/><path d="M798.3214,423.9023 C798.3214,431.8537 850.4031,431.8537 850.4031,431.8537 C850.4031,431.8537 902.4848,431.8537 902.4848,423.9023 " fill="none" style="stroke: #16A34A; stroke-width: 1.1927112092766428;"/><text fill="#14532D" font-family="Arial" font-size="10.3368" lengthAdjust="spacingAndGlyphs" textLength="88.2606" x="806.2728" y="446.0843">Raw and Extracted</text><text fill="#14532D" font-family="Arial" font-size="10.3368" lengthAdjust="spacingAndGlyphs" textLength="82.6946" x="806.2728" y="460.1631">Satellite Products</text><!--MD5=[4c532a2f71ebde4f3db08a6bedb73265]
+entity DATA--><path d="M986.7697,423.9023 C986.7697,415.9509 1045.6102,415.9509 1045.6102,415.9509 C1045.6102,415.9509 1104.4506,415.9509 1104.4506,423.9023 L1104.4506,459.2161 C1104.4506,467.1675 1045.6102,467.1675 1045.6102,467.1675 C1045.6102,467.1675 986.7697,467.1675 986.7697,459.2161 L986.7697,423.9023 " fill="#DCFCE7" style="stroke: #16A34A; stroke-width: 1.1927112092766428;"/><path d="M986.7697,423.9023 C986.7697,431.8537 1045.6102,431.8537 1045.6102,431.8537 C1045.6102,431.8537 1104.4506,431.8537 1104.4506,423.9023 " fill="none" style="stroke: #16A34A; stroke-width: 1.1927112092766428;"/><text fill="#14532D" font-family="Arial" font-size="10.3368" lengthAdjust="spacingAndGlyphs" textLength="101.778" x="994.7211" y="446.0843">Masks, Manifests and</text><text fill="#14532D" font-family="Arial" font-size="10.3368" lengthAdjust="spacingAndGlyphs" textLength="83.4898" x="994.7211" y="460.1631">Prepared Patches</text><!--MD5=[b016fb5a43d78cb1853d8191bd376812]
+entity RESULTS--><path d="M1261.0933,423.9023 C1261.0933,415.9509 1324.307,415.9509 1324.307,415.9509 C1324.307,415.9509 1387.5207,415.9509 1387.5207,423.9023 L1387.5207,459.2161 C1387.5207,467.1675 1324.307,467.1675 1324.307,467.1675 C1324.307,467.1675 1261.0933,467.1675 1261.0933,459.2161 L1261.0933,423.9023 " fill="#DCFCE7" style="stroke: #16A34A; stroke-width: 1.1927112092766428;"/><path d="M1261.0933,423.9023 C1261.0933,431.8537 1324.307,431.8537 1324.307,431.8537 C1324.307,431.8537 1387.5207,431.8537 1387.5207,423.9023 " fill="none" style="stroke: #16A34A; stroke-width: 1.1927112092766428;"/><text fill="#14532D" font-family="Arial" font-size="10.3368" lengthAdjust="spacingAndGlyphs" textLength="107.344" x="1269.0447" y="446.0843">Checkpoints, GeoTIFFs</text><text fill="#14532D" font-family="Arial" font-size="10.3368" lengthAdjust="spacingAndGlyphs" textLength="110.5246" x="1269.0447" y="460.1631">and Evaluation Reports</text><!--MD5=[47f0d93179fb720a8a49423f72e81883]
+entity GPUJOB--><rect fill="#EFF6FF" height="32.367" style="stroke: #2563EB; stroke-width: 1.1927112092766428;" width="104.9586" x="993.1309" y="588.3851"/><polygon fill="#EFF6FF" points="1084.5721,592.3608,1084.5721,603.4928,1094.1137,603.4928,1094.1137,597.1317,1089.3429,592.3608,1084.5721,592.3608" style="stroke: #2563EB; stroke-width: 1.1927112092766428;"/><line style="stroke: #2563EB; stroke-width: 1.1927112092766428;" x1="1089.3429" x2="1089.3429" y1="592.3608" y2="597.1317"/><line style="stroke: #2563EB; stroke-width: 1.1927112092766428;" x1="1094.1137" x2="1089.3429" y1="597.1317" y2="597.1317"/><text fill="#0F172A" font-family="Arial" font-size="10.3368" lengthAdjust="spacingAndGlyphs" textLength="81.1044" x="1001.0823" y="609.772">GPU Training Job</text><!--MD5=[45b63dd073af87a8113be763e73651ff]
+entity USER--><ellipse cx="31.0105" cy="264.7628" fill="#FEFECE" rx="6.3611" ry="6.3611" style="stroke: #A80036; stroke-width: 1.1927112092766428;"/><path d="M31.0105,271.1239 L31.0105,292.5927 M20.6737,277.4851 L41.3473,277.4851 M31.0105,292.5927 L20.6737,304.5198 M31.0105,292.5927 L41.3473,304.5198 " fill="none" style="stroke: #A80036; stroke-width: 1.1927112092766428;"/><text fill="#000000" font-family="Arial" font-size="10.3368" lengthAdjust="spacingAndGlyphs" textLength="52.4793" x="4.7708" y="317.5578">Researcher</text><path d="M123.2468,31.5003 L123.2468,67.6093 L426.9906,67.6093 L426.9906,39.4517 L419.0392,31.5003 L123.2468,31.5003 " fill="#FBFB77" style="stroke: #A80036; stroke-width: 0.7951408061844285;"/><path d="M419.0392,31.5003 L419.0392,39.4517 L426.9906,39.4517 L419.0392,31.5003 " fill="#FBFB77" style="stroke: #A80036; stroke-width: 0.7951408061844285;"/><text fill="#000000" font-family="Arial" font-size="10.3368" lengthAdjust="spacingAndGlyphs" textLength="287.0458" x="128.0177" y="46.5261">Local execution uses the workstation's Python environment;</text><text fill="#000000" font-family="Arial" font-size="10.3368" lengthAdjust="spacingAndGlyphs" textLength="226.6151" x="128.0177" y="60.6049">remote GPU execution is optional, not required.</text><!--MD5=[615bd710cf8cd6b878a5034daeb723cf]
+link QC to RUNNER--><!--MD5=[e7cf4a7a2f4b683ef944853c29b5b028]
+link GEO to TORCH--><!--MD5=[6d89bb6f7075206d03ab9aa03fcd2be8]
+link QC to GEO--><!--MD5=[fd091dbdd267e0f15e2d051e5373cee1]
+link RUNNER to TORCH--><!--MD5=[6467bf5a7b341160948fb9479c7c6101]
+link RAW to DATA--><!--MD5=[9b6a439442a9caa0c2a55f79c8ad24a6]
+link DATA to RESULTS--><!--MD5=[be0e9851aae409a4ddad228e191e96f6]
+link CATALOGUE to STORE--><!--MD5=[351db6da31caa7725f0e8e763933c40d]
+link STORE to GPU--><!--MD5=[c360a4d8e2e7aca1e73e5bb7ec1ca2ba]
+link USER to WS--><path d="M57.6,288.8953 C88.2447,288.8953 140.237,288.8953 185.7061,288.8953 C188.548,288.8953 191.3643,288.8953 194.1483,288.8953 C194.8444,288.8953 195.5384,288.8953 196.2302,288.8953 C196.5762,288.8953 196.9216,288.8953 197.2664,288.8953 " fill="none" id="USER-&gt;WS" style="stroke: #475569; stroke-width: 0.7951408061844285;"/><polygon fill="#475569" points="197.2664,288.8953,190.1102,285.7148,193.2907,288.8953,190.1102,292.0759,197.2664,288.8953" style="stroke: #475569; stroke-width: 0.7951408061844285;"/><text fill="#000000" font-family="Arial" font-size="10.3368" lengthAdjust="spacingAndGlyphs" textLength="16.698" x="81.8995" y="285.6329">use</text><!--MD5=[d3f0fbea3f45e029ab29347793645178]
+link WS to CATALOGUE--><path d="M275.1187,295.4316 C275.1187,295.517 275.1187,295.6032 275.1187,295.69 C275.1187,296.0375 275.1187,296.396 275.1187,296.7652 C275.1187,297.5036 275.1187,298.2845 275.1187,299.1037 C275.1187,300.7421 275.1187,302.5339 275.1187,304.4457 C275.1187,312.0928 275.1187,321.6606 275.1187,331.0189 C275.1187,349.7355 275.1187,367.6143 275.1187,367.6143 C275.1187,367.6143 348.5798,367.6143 423.7623,367.6143 C442.558,367.6143 461.4612,367.6143 479.3511,367.6143 C483.8236,367.6143 488.2327,367.6143 492.561,367.6143 C494.7251,367.6143 496.8691,367.6143 498.9906,367.6143 C500.0514,367.6143 501.1065,367.6143 502.1558,367.6143 " fill="none" id="WS-&gt;CATALOGUE" style="stroke: #475569; stroke-width: 0.7951408061844285;"/><polygon fill="#475569" points="502.1558,367.6143,494.9996,364.4337,498.1801,367.6143,494.9996,370.7948,502.1558,367.6143" style="stroke: #475569; stroke-width: 0.7951408061844285;"/><text fill="#000000" font-family="Arial" font-size="10.3368" lengthAdjust="spacingAndGlyphs" textLength="31.0105" x="451.64" y="327.7753">HTTPS</text><!--MD5=[1a0e382388fdbb9fccbaaee979b08797]
+link WS to STORE--><path d="M656.8099,274.2647 C661.9945,274.2647 667.1637,274.2647 672.3125,274.2647 C692.9078,274.2647 713.1761,274.2647 732.7906,274.2647 C772.0196,274.2647 808.6334,274.2647 840.0166,274.2647 C902.783,274.2647 944.6273,274.2647 944.6273,274.2647 C944.6273,274.2647 944.6273,288.1002 944.6273,308.8534 C944.6273,319.23 944.6273,331.336 944.6273,344.3067 C944.6273,350.7921 944.6273,357.4936 944.6273,364.3033 C944.6273,367.7081 944.6273,371.1399 944.6273,374.5853 C944.6273,375.0159 944.6273,375.4468 944.6273,375.8779 " fill="none" id="WS-&gt;STORE" style="stroke: #475569; stroke-width: 0.7951408061844285;"/><polygon fill="#475569" points="944.6273,375.8779,947.8078,368.7216,944.6273,371.9022,941.4467,368.7216,944.6273,375.8779" style="stroke: #475569; stroke-width: 0.7951408061844285;"/><text fill="#000000" font-family="Arial" font-size="10.3368" lengthAdjust="spacingAndGlyphs" textLength="54.0696" x="556.201" y="492.3695">read / write</text><!--MD5=[9fd35f8002265e9f3cb03bb41a83fc20]
+link WS to GPU--><path d="M275.1187,295.5525 C275.1187,296.2071 275.1187,296.9063 275.1187,297.6484 C275.1187,299.1325 275.1187,300.7879 275.1187,302.6011 C275.1187,309.854 275.1187,319.6312 275.1187,331.0635 C275.1187,353.9282 275.1187,383.4132 275.1187,412.5646 C275.1187,470.8673 275.1187,527.8351 275.1187,527.8351 C275.1187,527.8351 1045.6102,527.8351 1045.6102,527.8351 C1045.6102,527.8351 1045.6102,529.5457 1045.6102,532.1784 C1045.6102,532.5074 1045.6102,532.8509 1045.6102,533.2073 C1045.6102,533.3855 1045.6102,533.5669 1045.6102,533.7513 " fill="none" id="WS-&gt;GPU" style="stroke: #475569; stroke-width: 0.7951408061844285; stroke-dasharray: 7.0,7.0;"/><polygon fill="#475569" points="1045.6102,533.7513,1048.7907,526.595,1045.6102,529.7756,1042.4296,526.595,1045.6102,533.7513" style="stroke: #475569; stroke-width: 0.7951408061844285;"/><text fill="#000000" font-family="Arial" font-size="10.3368" lengthAdjust="spacingAndGlyphs" textLength="75.5384" x="683.8211" y="562.3419">optional offload</text><!--MD5=[8c09386abcff30adb9c0ba92ff330aad]
+link GPU to RESULTS--><path d="M1145.8276,560.0383 C1147.8799,560.0383 1149.9445,560.0383 1152.0196,560.0383 C1156.1696,560.0383 1160.3612,560.0383 1164.5784,560.0383 C1173.0128,560.0383 1181.5498,560.0383 1190.0624,560.0383 C1258.1632,560.0383 1324.7046,560.0383 1324.7046,560.0383 C1324.7046,560.0383 1324.7046,472.7398 1324.7046,472.7398 " fill="none" id="GPU-&gt;RESULTS" style="stroke: #475569; stroke-width: 0.7951408061844285;"/><polygon fill="#475569" points="1324.7046,468.7641,1321.524,475.9204,1324.7046,472.7398,1327.8851,475.9204,1324.7046,468.7641" style="stroke: #475569; stroke-width: 0.7951408061844285;"/><text fill="#000000" font-family="Arial" font-size="10.3368" lengthAdjust="spacingAndGlyphs" textLength="70.7675" x="1165.6764" y="507.4772">return artifacts</text><!--MD5=[f4c8891ad3a77c9b667994d8aae26858]
+link WS to GMN29--><path d="M380.0773,86.3483 C380.0773,84.0343 380.0773,81.8015 380.0773,79.6584 C380.0773,75.3721 380.0773,71.4442 380.0773,67.9416 " fill="none" id="WS-GMN29" style="stroke: #475569; stroke-width: 0.7951408061844285; stroke-dasharray: 7.0,7.0;"/><!--MD5=[489b7cf4865c500a27b0d2b7979669a6]
+@startuml
+
+title Deployment Diagram - LISS-IV SAR-Optical Research Environment
+
+left to right direction
+scale max 1440x810
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam titleFontSize 23
+skinparam titleFontStyle bold
+skinparam linetype ortho
+skinparam ArrowColor #475569
+skinparam node {
+  BackgroundColor #F8FAFC
+  BorderColor #64748B
+  FontColor #0F172A
+}
+skinparam artifact {
+  BackgroundColor #EFF6FF
+  BorderColor #2563EB
+  FontColor #0F172A
+}
+skinparam database {
+  BackgroundColor #DCFCE7
+  BorderColor #16A34A
+  FontColor #14532D
+}
+
+actor "Researcher" as USER
+
+node "Research Workstation\nLinux / Python" as WS {
+  artifact "QC and Acquisition\nScripts" as QC
+  artifact "Inference / Training\nRunner" as RUNNER
+  artifact "Rasterio / GDAL" as GEO
+  artifact "PyTorch Runtime" as TORCH
+
+  QC -[hidden]right- RUNNER
+  GEO -[hidden]right- TORCH
+  QC -[hidden]down- GEO
+  RUNNER -[hidden]down- TORCH
+}
+
+node "External Service\nBhoonidhi / ISRO" as CATALOGUE {
+  artifact "Scene Catalogue and\nProduct Downloads" as PRODUCTS
+}
+
+node "Local NVMe Storage" as STORE {
+  database "Raw and Extracted\nSatellite Products" as RAW
+  database "Masks, Manifests and\nPrepared Patches" as DATA
+  database "Checkpoints, GeoTIFFs\nand Evaluation Reports" as RESULTS
+
+  RAW -[hidden]down- DATA
+  DATA -[hidden]down- RESULTS
+}
+
+node "Optional Remote GPU Host" as GPU {
+  artifact "GPU Training Job" as GPUJOB
+}
+
+CATALOGUE -[hidden]down- STORE
+STORE -[hidden]down- GPU
+
+USER - -> WS : use
+WS - -> CATALOGUE : HTTPS
+WS - -> STORE : read / write
+WS ..> GPU : optional offload
+GPU - -> RESULTS : return artifacts
+
+note bottom of WS
+Local execution uses the workstation's Python environment;
+remote GPU execution is optional, not required.
+end note
+
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 15:52:07 IST 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 17.0.20.1+1-1-26.04-Ubuntu
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

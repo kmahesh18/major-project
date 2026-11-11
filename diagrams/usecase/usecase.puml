@@ -1,0 +1,65 @@
+@startuml
+
+title USE CASE DIAGRAM - LISS-IV SAR-OPTICAL CLOUD REMOVAL
+left to right direction
+scale max 1440x810
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam titleFontSize 24
+skinparam titleFontStyle bold
+skinparam actorStyle stickman
+skinparam linetype polyline
+skinparam ArrowColor #64748B
+skinparam usecase {
+  BackgroundColor #EFF6FF
+  BorderColor #2563EB
+  FontColor #0F172A
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #64748B
+  FontColor #0F172A
+}
+
+actor "Satellite Catalogue\n(Bhoonidhi / ISRO)" as CATALOGUE
+actor "Data Curator" as CURATOR
+actor "Model Developer" as DEVELOPER
+actor "Researcher / Analyst" as ANALYST
+
+rectangle "SAR-Optical LISS-IV Cloud Removal System" as SYS {
+  usecase "Acquire satellite\nproducts" as UC1
+  usecase "Review radiometry, masks\nand image registration" as UC2
+  usecase "Prepare independent\ntrain / validation / test splits" as UC3
+  usecase "Train model and select\n diffusion checkpoint" as UC4
+  usecase "Reconstruct cloud-obscured\nLISS-IV imagery" as UC5
+  usecase "Export georeferenced GeoTIFF\nand evaluate quality metrics" as UC6
+
+  ' Layout guides: two columns by three rows.
+  UC1 -[hidden]right- UC4
+  UC2 -[hidden]right- UC5
+  UC3 -[hidden]right- UC6
+  UC1 -[hidden]down- UC2
+  UC2 -[hidden]down- UC3
+  UC4 -[hidden]down- UC5
+  UC5 -[hidden]down- UC6
+}
+
+' Keep left-side actors beside acquisition and QC use cases.
+CATALOGUE -right- UC1
+CURATOR -right- UC1
+CURATOR -right- UC2
+CURATOR -right- UC3
+
+' Keep model and analysis actors on the right side.
+UC4 -right- DEVELOPER
+UC5 -right- ANALYST
+UC6 -right- ANALYST
+
+' Actor alignment hints; these are invisible.
+CATALOGUE -[hidden]down- CURATOR
+DEVELOPER -[hidden]down- ANALYST
+
+@enduml

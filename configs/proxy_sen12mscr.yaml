@@ -1,0 +1,20 @@
+# Proxy dataset training configuration for SEN12MS-CR benchmark proxy
+data:
+  dataset_type: "public_proxy"
+  use_sar: false
+  use_history: false
+  patch_size: 256
+  in_channels: 4  # 3 optical channels + 1 cloud mask channel
+
+model:
+  in_channels: 4
+  out_channels: 3
+  base_channels: 32
+  num_residuals: 2
+
+training:
+  seed: 42
+  epochs: 5
+  batch_size: 2
+  learning_rate: 0.0002
+  weight_decay: 0.00001

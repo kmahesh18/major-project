@@ -21,6 +21,7 @@ from cloudremoval.bhoonidhi import (
     BhoonidhiAuth,
     BhoonidhiClient,
     BhoonidhiError,
+    BhoonidhiHTTPError,
     parse_cloud_status,
     redact_catalogue_payload,
     retry_delay,
@@ -32,6 +33,7 @@ from cloudremoval.preprocessing import _parse_metadata_lines
 from cloudremoval.settings import PROJECT_DATA_ROOT, REPOSITORY_ROOT, Settings, external_path
 from scripts.build_manifest import build_pairs, merge_archive_qc, scene_from_catalogue_feature
 from scripts.download_bhoonidhi import main as download_main, shortlist_records
+from scripts.download_candidate_pair import failure_result
 from scripts.run_spatial_qc import RasterSource, overlap_report
 
 
@@ -84,6 +86,13 @@ class DataQCChecks(unittest.TestCase):
                         client.download_product("other", "collection", bad_path, attempts=1, max_bytes=budget)
                 self.assertFalse(bad_path.exists())
                 self.assertEqual(list(Path(directory).glob("*.part")), [])
+
+    def test_candidate_download_failure_receipt_is_secret_safe_and_not_verified(self):
+        result = failure_result("candidate", "collection", BhoonidhiHTTPError(500, "Product download failed: HTTP 500"))
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(result["http_status"], 500)
+        self.assertFalse(result["integrity_ok"])
+        self.assertNotIn("Authorization", json.dumps(result))
 
     def test_retry_after_date_and_budget(self):
         later = datetime.now(timezone.utc) + timedelta(seconds=10)

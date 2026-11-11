@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="829.2201px" preserveAspectRatio="none" style="width:1595px;height:829px;" version="1.1" viewBox="0 0 1595 829" width="1595.2616px" zoomAndPan="magnify"><defs/><g><text fill="#17365D" font-family="Arial" font-size="21.3228" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="604.1461" x="497.9269" y="35.4298">LISS-IV SAR-Optical Cloud Removal - System Architecture</text><!--MD5=[074b7eafd945fe06d32d23ab7cefcdbf]
+cluster STORE--><polygon fill="#F2EFFA" points="165.0543,649.4483,373.5439,649.4483,379.0721,696.6681,1116.6831,696.6681,1116.6831,820.3545,165.0543,820.3545,165.0543,649.4483" style="stroke: #1F3B63; stroke-width: 1.1846001974333662;"/><line style="stroke: #1F3B63; stroke-width: 1.1846001974333662;" x1="165.0543" x2="379.0721" y1="696.6681" y2="696.6681"/><text fill="#17324D" font-family="Arial" font-size="12.6357" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="178.4798" x="180.849" y="677.1711">PERSISTENT STORAGE LAYER</text><!--MD5=[26aac14b09b035a8af344418b3f8345a]
+entity RAW--><path d="M178.0849,714.2065 C178.0849,706.3091 242.4482,706.3091 242.4482,706.3091 C242.4482,706.3091 306.8115,706.3091 306.8115,714.2065 L306.8115,799.8231 C306.8115,807.7204 242.4482,807.7204 242.4482,807.7204 C242.4482,807.7204 178.0849,807.7204 178.0849,799.8231 L178.0849,714.2065 " fill="#FCEAD8" style="stroke: #B66A2D; stroke-width: 1.1846001974333662;"/><path d="M178.0849,714.2065 C178.0849,722.1038 242.4482,722.1038 242.4482,722.1038 C242.4482,722.1038 306.8115,722.1038 306.8115,714.2065 " fill="none" style="stroke: #B66A2D; stroke-width: 1.1846001974333662;"/><text fill="#17324D" font-family="Arial" font-size="10.2665" lengthAdjust="spacingAndGlyphs" textLength="87.6604" x="198.618" y="748.8734">Raw and Extracted</text><text fill="#17324D" font-family="Arial" font-size="10.2665" lengthAdjust="spacingAndGlyphs" textLength="82.1323" x="198.618" y="788.1279">Satellite Products</text><!--MD5=[500cbb48f11672748bd232e43b6f5251]
+entity META--><path d="M330.5035,714.2065 C330.5035,706.3091 398.8154,706.3091 398.8154,706.3091 C398.8154,706.3091 467.1273,706.3091 467.1273,714.2065 L467.1273,799.8231 C467.1273,807.7204 398.8154,807.7204 398.8154,807.7204 C398.8154,807.7204 330.5035,807.7204 330.5035,799.8231 L330.5035,714.2065 " fill="#FCEAD8" style="stroke: #B66A2D; stroke-width: 1.1846001974333662;"/><path d="M330.5035,714.2065 C330.5035,722.1038 398.8154,722.1038 398.8154,722.1038 C398.8154,722.1038 467.1273,722.1038 467.1273,714.2065 " fill="none" style="stroke: #B66A2D; stroke-width: 1.1846001974333662;"/><text fill="#17324D" font-family="Arial" font-size="10.2665" lengthAdjust="spacingAndGlyphs" textLength="66.3376" x="351.0365" y="748.8734">Metadata and</text><text fill="#17324D" font-family="Arial" font-size="10.2665" lengthAdjust="spacingAndGlyphs" textLength="95.5577" x="351.0365" y="788.1279">Radiometry Records</text><!--MD5=[71a244254e529c8fb89b46e11c207215]
+entity QCDATA--><path d="M491.2142,714.2065 C491.2142,706.3091 558.3416,706.3091 558.3416,706.3091 C558.3416,706.3091 625.4689,706.3091 625.4689,714.2065 L625.4689,799.8231 C625.4689,807.7204 558.3416,807.7204 558.3416,807.7204 C558.3416,807.7204 491.2142,807.7204 491.2142,799.8231 L491.2142,714.2065 " fill="#FCEAD8" style="stroke: #B66A2D; stroke-width: 1.1846001974333662;"/><path d="M491.2142,714.2065 C491.2142,722.1038 558.3416,722.1038 558.3416,722.1038 C558.3416,722.1038 625.4689,722.1038 625.4689,714.2065 " fill="none" style="stroke: #B66A2D; stroke-width: 1.1846001974333662;"/><text fill="#17324D" font-family="Arial" font-size="10.2665" lengthAdjust="spacingAndGlyphs" textLength="93.1885" x="511.7473" y="748.8734">QC Evidence, Masks</text><text fill="#17324D" font-family="Arial" font-size="10.2665" lengthAdjust="spacingAndGlyphs" textLength="86.8707" x="511.7473" y="788.1279">and Pair Manifests</text><!--MD5=[eb12b472c4d4b9daf75b3ea805028d8d]
+entity PATCHES--><path d="M649.1609,714.2065 C649.1609,706.3091 711.5499,706.3091 711.5499,706.3091 C711.5499,706.3091 773.9388,706.3091 773.9388,714.2065 L773.9388,799.8231 C773.9388,807.7204 711.5499,807.7204 711.5499,807.7204 C711.5499,807.7204 649.1609,807.7204 649.1609,799.8231 L649.1609,714.2065 " fill="#FCEAD8" style="stroke: #B66A2D; stroke-width: 1.1846001974333662;"/><path d="M649.1609,714.2065 C649.1609,722.1038 711.5499,722.1038 711.5499,722.1038 C711.5499,722.1038 773.9388,722.1038 773.9388,714.2065 " fill="none" style="stroke: #B66A2D; stroke-width: 1.1846001974333662;"/><text fill="#17324D" font-family="Arial" font-size="10.2665" lengthAdjust="spacingAndGlyphs" textLength="83.7117" x="669.694" y="748.8734">Patch Corpus and</text><text fill="#17324D" font-family="Arial" font-size="10.2665" lengthAdjust="spacingAndGlyphs" textLength="68.7068" x="669.694" y="788.1279">Split Manifests</text><!--MD5=[2815f78a19f57aa863824eacbb6a610f]
+entity CKPT--><path d="M797.2359,714.2065 C797.2359,706.3091 867.9171,706.3091 867.9171,706.3091 C867.9171,706.3091 938.5982,706.3091 938.5982,714.2065 L938.5982,799.8231 C938.5982,807.7204 867.9171,807.7204 867.9171,807.7204 C867.9171,807.7204 797.2359,807.7204 797.2359,799.8231 L797.2359,714.2065 " fill="#FCEAD8" style="stroke: #B66A2D; stroke-width: 1.1846001974333662;"/><path d="M797.2359,714.2065 C797.2359,722.1038 867.9171,722.1038 867.9171,722.1038 C867.9171,722.1038 938.5982,722.1038 938.5982,714.2065 " fill="none" style="stroke: #B66A2D; stroke-width: 1.1846001974333662;"/><text fill="#17324D" font-family="Arial" font-size="10.2665" lengthAdjust="spacingAndGlyphs" textLength="90.8193" x="817.769" y="748.8734">Model Checkpoints</text><text fill="#17324D" font-family="Arial" font-size="10.2665" lengthAdjust="spacingAndGlyphs" textLength="100.2962" x="817.769" y="788.1279">and Experiment Logs</text><!--MD5=[b016fb5a43d78cb1853d8191bd376812]
+entity RESULTS--><path d="M961.8954,714.2065 C961.8954,706.3091 1032.9714,706.3091 1032.9714,706.3091 C1032.9714,706.3091 1104.0474,706.3091 1104.0474,714.2065 L1104.0474,799.8231 C1104.0474,807.7204 1032.9714,807.7204 1032.9714,807.7204 C1032.9714,807.7204 961.8954,807.7204 961.8954,799.8231 L961.8954,714.2065 " fill="#FCEAD8" style="stroke: #B66A2D; stroke-width: 1.1846001974333662;"/><path d="M961.8954,714.2065 C961.8954,722.1038 1032.9714,722.1038 1032.9714,722.1038 C1032.9714,722.1038 1104.0474,722.1038 1104.0474,714.2065 " fill="none" style="stroke: #B66A2D; stroke-width: 1.1846001974333662;"/><text fill="#17324D" font-family="Arial" font-size="10.2665" lengthAdjust="spacingAndGlyphs" textLength="82.922" x="982.4284" y="748.8734">GeoTIFFs, Metrics</text><text fill="#17324D" font-family="Arial" font-size="10.2665" lengthAdjust="spacingAndGlyphs" textLength="101.0859" x="982.4284" y="788.1279">and Review Feedback</text><!--MD5=[183d75e42a7a852d02a7f9ce2cc3343f]
+entity SRC--><rect fill="#EAF2FB" height="347.0414" rx="7.1076" ry="7.1076" style="stroke: #1F3B63; stroke-width: 1.579466929911155;" width="214.8075" x="4.7384" y="289.7721"/><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="98.7167" x="25.2715" y="322.9686">1. DATA SOURCES</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="0" x="28.4304" y="364.3745"/><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="94.768" x="25.2715" y="405.7803">Bhoonidhi / ISRO</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="114.5114" x="25.2715" y="447.1862">Cloudy LISS-IV target</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="122.4087" x="25.2715" y="488.592">Historical optical input</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="107.4038" x="25.2715" y="529.9978">RISAT / EOS-04 SAR</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="135.8342" x="25.2715" y="571.4037">Cloud and validity masks</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="173.7414" x="25.2715" y="612.8095">Clear reference: train / eval only</text><!--MD5=[7ec3009b56e20ba97823527a7ff94dad]
+entity ING--><rect fill="#EAF5E9" height="347.0414" rx="7.1076" ry="7.1076" style="stroke: #1F3B63; stroke-width: 1.579466929911155;" width="203.7512" x="243.2379" y="289.7721"/><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="87.6604" x="263.771" y="322.9686">2. INGESTION &amp;</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="71.076" x="263.771" y="364.3745">PROCESSING</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="0" x="266.9299" y="405.7803"/><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="135.8342" x="263.771" y="447.1862">Catalogue and download</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="129.5163" x="263.771" y="488.592">Archive integrity checks</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="80.5528" x="263.771" y="529.9978">Safe extraction</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="126.3574" x="263.771" y="571.4037">Radiometric calibration</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="162.6851" x="263.771" y="612.8095">Band mapping and alignment</text><!--MD5=[d3ef473a5067122b9254af2bc2f25065]
+entity QC--><rect fill="#FFF5E4" height="347.0414" rx="7.1076" ry="7.1076" style="stroke: #1F3B63; stroke-width: 1.579466929911155;" width="176.1106" x="470.2863" y="289.7721"/><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="93.1885" x="490.8193" y="322.9686">3. SCIENTIFIC QC</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="61.5992" x="490.8193" y="364.3745">&amp; DATASET</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="0" x="493.9783" y="405.7803"/><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="124.7779" x="490.8193" y="447.1862">Cloud / shadow review</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="133.465" x="490.8193" y="488.592">Registration and pair QC</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="109.773" x="490.8193" y="529.9978">Reference suitability</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="135.0444" x="490.8193" y="571.4037">Accepted pairs and splits</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="116.0908" x="490.8193" y="612.8095">Leakage-safe patches</text><!--MD5=[3fcccb19da09ca98d2d053148d8c1c3c]
+entity MODEL--><rect fill="#FCECEE" height="347.0414" rx="7.1076" ry="7.1076" style="stroke: #1F3B63; stroke-width: 1.579466929911155;" width="188.7463" x="670.0888" y="289.7721"/><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="93.1885" x="690.6219" y="322.9686">4. MULTIMODAL</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="107.4038" x="690.6219" y="364.3745">DIFFUSION MODEL</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="0" x="693.7808" y="405.7803"/><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="86.0809" x="690.6219" y="447.1862">Optical encoder</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="138.9931" x="690.6219" y="488.592">Temporal optical encoder</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="68.7068" x="690.6219" y="529.9978">SAR encoder</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="147.6802" x="690.6219" y="571.4037">Cross-modal feature fusion</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="119.2498" x="690.6219" y="612.8095">Conditional denoising</text><!--MD5=[521e3f672ff1045f69c311733b568075]
+entity OUT--><rect fill="#E7F4F5" height="347.0414" rx="7.1076" ry="7.1076" style="stroke: #1F3B63; stroke-width: 1.579466929911155;" width="199.0128" x="882.1323" y="289.7721"/><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="71.8657" x="902.6654" y="322.9686">5. OUTPUT &amp;</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="72.6555" x="902.6654" y="364.3745">EVALUATION</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="0" x="905.8243" y="405.7803"/><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="120.8292" x="902.6654" y="447.1862">Cloud-reduced LISS-IV</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="157.9467" x="902.6654" y="488.592">GeoTIFF with georeferencing</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="109.773" x="902.6654" y="529.9978">PSNR / SSIM / LPIPS</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="95.5577" x="902.6654" y="571.4037">SAM / NDVI error</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="93.9783" x="902.6654" y="612.8095">Evaluation report</text><!--MD5=[f3484e3a0a105cb8e2150657ee7c4492]
+entity USERS--><rect fill="#EEF6EC" height="347.0414" rx="7.1076" ry="7.1076" style="stroke: #1F3B63; stroke-width: 1.579466929911155;" width="182.4284" x="1104.4423" y="289.7721"/><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="60.0197" x="1124.9753" y="322.9686">6. USERS &amp;</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="82.1323" x="1124.9753" y="364.3745">APPLICATIONS</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="0" x="1128.1343" y="405.7803"/><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="120.8292" x="1124.9753" y="447.1862">Researchers / analysts</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="90.8193" x="1124.9753" y="488.592">Crop monitoring</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="116.0908" x="1124.9753" y="529.9978">Water-body mapping</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="97.1372" x="1124.9753" y="571.4037">Disaster response</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="141.3623" x="1124.9753" y="612.8095">Infrastructure assessment</text><!--MD5=[0d712aeb909f67ddccfa7047adb24bab]
+entity TRAIN--><rect fill="#FFF4D6" height="181.418" rx="7.1076" ry="7.1076" style="stroke: #1F3B63; stroke-width: 1.579466929911155;" width="232.9714" x="647.9763" y="60.9705"/><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="176.1106" x="668.5094" y="94.1671">MODEL TRAINING &amp; SELECTION</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="0" x="671.6683" y="135.5729"/><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="159.5262" x="668.5094" y="176.9787">Reconstruction / spectral loss</text><text fill="#17324D" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="191.9052" x="668.5094" y="218.3846">Validation and checkpoint selection</text><path d="M1129.3189,724.2914 L1129.3189,789.7289 L1585.7848,789.7289 L1585.7848,732.1887 L1577.8875,724.2914 L1129.3189,724.2914 " fill="#FBFB77" style="stroke: #A80036; stroke-width: 0.7897334649555775;"/><path d="M1577.8875,724.2914 L1577.8875,732.1887 L1585.7848,732.1887 L1577.8875,724.2914 " fill="#FBFB77" style="stroke: #A80036; stroke-width: 0.7897334649555775;"/><text fill="#000000" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="414.6101" x="1146.693" y="753.5392">Proposed target architecture. Training remains gated on QC-approved pairs,</text><text fill="#000000" font-family="Arial" font-size="11.846" lengthAdjust="spacingAndGlyphs" textLength="261.4018" x="1146.693" y="769.6736">independent scene splits and completed review.</text><!--MD5=[3c66c959ab74dffe50db8baab4b54105]
+link SRC to ING--><path d="M219.7591,463.395 C219.7591,463.395 237.8835,463.395 237.8835,463.395 " fill="none" id="SRC-&gt;ING" style="stroke: #1F3B63; stroke-width: 1.579466929911155;"/><polygon fill="#1F3B63" points="241.8322,463.395,234.7246,460.2361,237.8835,463.395,234.7246,466.5539,241.8322,463.395" style="stroke: #1F3B63; stroke-width: 1.579466929911155;"/><!--MD5=[b75c2a34039b7ccda1992df1cf6c7ff6]
+link ING to QC--><path d="M447.3524,463.395 C447.3524,463.395 464.9161,463.395 464.9161,463.395 " fill="none" id="ING-&gt;QC" style="stroke: #1F3B63; stroke-width: 1.579466929911155;"/><polygon fill="#1F3B63" points="468.8648,463.395,461.7572,460.2361,464.9161,463.395,461.7572,466.5539,468.8648,463.395" style="stroke: #1F3B63; stroke-width: 1.579466929911155;"/><!--MD5=[7c442e87da5e4cedff2eed4274878e39]
+link QC to MODEL--><path d="M646.6496,463.395 C646.6496,463.395 664.616,463.395 664.616,463.395 " fill="none" id="QC-&gt;MODEL" style="stroke: #1F3B63; stroke-width: 1.579466929911155;"/><polygon fill="#1F3B63" points="668.5647,463.395,661.4571,460.2361,664.616,463.395,661.4571,466.5539,668.5647,463.395" style="stroke: #1F3B63; stroke-width: 1.579466929911155;"/><!--MD5=[ae57cde09a46e3d9abd8f5f860779cce]
+link MODEL to OUT--><path d="M859.0879,463.395 C859.0879,463.395 876.6989,463.395 876.6989,463.395 " fill="none" id="MODEL-&gt;OUT" style="stroke: #1F3B63; stroke-width: 1.579466929911155;"/><polygon fill="#1F3B63" points="880.6476,463.395,873.54,460.2361,876.6989,463.395,873.54,466.5539,880.6476,463.395" style="stroke: #1F3B63; stroke-width: 1.579466929911155;"/><!--MD5=[b6afe2174ec60de29d38241e4b9404d3]
+link OUT to USERS--><path d="M1081.4452,463.395 C1081.4452,463.395 1099.1747,463.395 1099.1747,463.395 " fill="none" id="OUT-&gt;USERS" style="stroke: #1F3B63; stroke-width: 1.579466929911155;"/><polygon fill="#1F3B63" points="1103.1234,463.395,1096.0158,460.2361,1099.1747,463.395,1096.0158,466.5539,1103.1234,463.395" style="stroke: #1F3B63; stroke-width: 1.579466929911155;"/><!--MD5=[79ddb44d05ea34b13d41202c1c3f4a76]
+link TRAIN to MODEL--><path d="M764.462,242.6487 C764.462,242.6487 764.462,284.4177 764.462,284.4177 " fill="none" id="TRAIN-&gt;MODEL" style="stroke: #1F3B63; stroke-width: 1.579466929911155;"/><polygon fill="#1F3B63" points="764.462,288.3664,767.6209,281.2588,764.462,284.4177,761.3031,281.2588,764.462,288.3664" style="stroke: #1F3B63; stroke-width: 1.579466929911155;"/><!--MD5=[58fe359753b7727f47ad7a8bda06c413]
+link RAW to META--><!--MD5=[d0d0dc16b223bcca933ef9753e19dbd2]
+link META to QCDATA--><!--MD5=[cfadbdc2f1fcc29c635105ee881de46f]
+link QCDATA to PATCHES--><!--MD5=[4de15945ebc2e47b19eae2560b919e09]
+link PATCHES to CKPT--><!--MD5=[d50a6cc626e074957073f943a7da757f]
+link CKPT to RESULTS--><!--MD5=[8b1c75f1abd6184c336ad0520b14cd6d]
+link SRC to RAW--><!--MD5=[8b1c75f1abd6184c336ad0520b14cd6d]
+link SRC to RAW--><path d="M205.7256,637.1206 C205.7256,637.1206 205.7256,701.0495 205.7256,701.0495 " fill="none" id="SRC-&gt;RAW" style="stroke: #1F3B63; stroke-width: 1.579466929911155;"/><polygon fill="#1F3B63" points="205.7256,704.9982,208.8845,697.8906,205.7256,701.0495,202.5666,697.8906,205.7256,704.9982" style="stroke: #1F3B63; stroke-width: 1.579466929911155;"/><!--MD5=[21ab1e8e1e5f9a2e1befb7b1e084a8f1]
+link ING to META--><!--MD5=[21ab1e8e1e5f9a2e1befb7b1e084a8f1]
+link ING to META--><path d="M408.1579,637.1206 C408.1579,637.1206 408.1579,701.0495 408.1579,701.0495 " fill="none" id="ING-&gt;META" style="stroke: #1F3B63; stroke-width: 1.579466929911155;"/><polygon fill="#1F3B63" points="408.1579,704.9982,411.3169,697.8906,408.1579,701.0495,404.999,697.8906,408.1579,704.9982" style="stroke: #1F3B63; stroke-width: 1.579466929911155;"/><!--MD5=[f321ea8bd6220d043f8d68d938d6da9c]
+link QC to QCDATA--><!--MD5=[f321ea8bd6220d043f8d68d938d6da9c]
+link QC to QCDATA--><path d="M580.7147,637.1206 C580.7147,637.1206 580.7147,701.0495 580.7147,701.0495 " fill="none" id="QC-&gt;QCDATA" style="stroke: #1F3B63; stroke-width: 1.579466929911155;"/><polygon fill="#1F3B63" points="580.7147,704.9982,583.8736,697.8906,580.7147,701.0495,577.5558,697.8906,580.7147,704.9982" style="stroke: #1F3B63; stroke-width: 1.579466929911155;"/><!--MD5=[01289f779f3fc7ee2fb55088a79a35cf]
+link MODEL to PATCHES--><!--MD5=[4167b73b6d2c7f7b2cbf562ca8ef5fc9]
+link OUT to CKPT--><!--MD5=[45762862c3f3d2670643a0906a0a74a1]
+link USERS to RESULTS--><!--MD5=[45762862c3f3d2670643a0906a0a74a1]
+link USERS to RESULTS--><path d="M1121.0267,637.0337 C1121.0267,682.2144 1121.0267,718.4789 1121.0267,718.4789 C1121.0267,718.4789 1109.4018,718.4789 1109.4018,718.4789 " fill="none" id="USERS-&gt;RESULTS" style="stroke: #C43D3D; stroke-width: 1.579466929911155; stroke-dasharray: 7.0,7.0;"/><polygon fill="#C43D3D" points="1105.4531,718.4789,1112.5607,721.6379,1109.4018,718.4789,1112.5607,715.32,1105.4531,718.4789" style="stroke: #C43D3D; stroke-width: 1.579466929911155;"/><!--MD5=[d7700aff68b406e364ac388a78151151]
+link QC to PATCHES--><path d="M635.9329,636.8363 C635.9329,692.394 635.9329,739.8017 635.9329,739.8017 C635.9329,739.8017 643.9566,739.8017 643.9566,739.8017 " fill="none" id="QC-&gt;PATCHES" style="stroke: #1F3B63; stroke-width: 1.579466929911155;"/><polygon fill="#1F3B63" points="647.9052,739.8017,640.7976,736.6428,643.9566,739.8017,640.7976,742.9607,647.9052,739.8017" style="stroke: #1F3B63; stroke-width: 1.579466929911155;"/><!--MD5=[d7a9d685e56e179c9092014c1f67756e]
+link TRAIN to CKPT--><path d="M869.8914,242.6329 C869.8914,242.6329 869.8914,700.8837 869.8914,700.8837 " fill="none" id="TRAIN-&gt;CKPT" style="stroke: #1F3B63; stroke-width: 1.579466929911155;"/><polygon fill="#1F3B63" points="869.8914,704.8323,873.0503,697.7247,869.8914,700.8837,866.7325,697.7247,869.8914,704.8323" style="stroke: #1F3B63; stroke-width: 1.579466929911155;"/><!--MD5=[9ba2d2f65696f597145ee5496ffec584]
+link OUT to RESULTS--><path d="M1021.5202,637.1206 C1021.5202,637.1206 1021.5202,701.0495 1021.5202,701.0495 " fill="none" id="OUT-&gt;RESULTS" style="stroke: #1F3B63; stroke-width: 1.579466929911155;"/><polygon fill="#1F3B63" points="1021.5202,704.9982,1024.6792,697.8906,1021.5202,701.0495,1018.3613,697.8906,1021.5202,704.9982" style="stroke: #1F3B63; stroke-width: 1.579466929911155;"/><!--MD5=[50fc9a54984dd09ba319b342f98a6854]
+link MODEL to GMN40--><path d="M828.0355,637.2074 C828.0355,657.9143 828.0355,671.8846 828.0355,671.8846 C828.0355,671.8846 1208.0948,671.8846 1208.0948,671.8846 C1208.0948,671.8846 1208.0948,700.1413 1208.0948,724.1018 " fill="none" id="MODEL-GMN40" style="stroke: #1F3B63; stroke-width: 1.579466929911155; stroke-dasharray: 7.0,7.0;"/><!--MD5=[9f76adef758d4710f0207be9973039bd]
+@startuml
+
+title LISS-IV SAR-Optical Cloud Removal - System Architecture
+
+scale max 1600x900
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam titleFontName Arial
+skinparam titleFontSize 27
+skinparam titleFontStyle bold
+skinparam titleFontColor #17365D
+skinparam linetype ortho
+skinparam nodesep 30
+skinparam ranksep 60
+skinparam Padding 16
+skinparam ArrowColor #1F3B63
+skinparam ArrowFontColor #334155
+skinparam ArrowFontSize 12
+skinparam ArrowThickness 2
+skinparam rectangle {
+  RoundCorner 18
+  BorderColor #1F3B63
+  BorderThickness 2
+  FontColor #17324D
+  FontSize 15
+}
+skinparam database {
+  BorderColor #B66A2D
+  BackgroundColor #FCEAD8
+  FontColor #17324D
+  FontSize 13
+}
+skinparam package {
+  BorderColor #1F3B63
+  BackgroundColor #F2EFFA
+  FontColor #17324D
+  FontSize 16
+}
+
+rectangle "1. DATA SOURCES\n\nBhoonidhi / ISRO\nCloudy LISS-IV target\nHistorical optical input\nRISAT / EOS-04 SAR\nCloud and validity masks\nClear reference: train / eval only" as SRC #EAF2FB
+
+rectangle "2. INGESTION &\nPROCESSING\n\nCatalogue and download\nArchive integrity checks\nSafe extraction\nRadiometric calibration\nBand mapping and alignment" as ING #EAF5E9
+
+rectangle "3. SCIENTIFIC QC\n& DATASET\n\nCloud / shadow review\nRegistration and pair QC\nReference suitability\nAccepted pairs and splits\nLeakage-safe patches" as QC #FFF5E4
+
+rectangle "4. MULTIMODAL\nDIFFUSION MODEL\n\nOptical encoder\nTemporal optical encoder\nSAR encoder\nCross-modal feature fusion\nConditional denoising" as MODEL #FCECEE
+
+rectangle "5. OUTPUT &\nEVALUATION\n\nCloud-reduced LISS-IV\nGeoTIFF with georeferencing\nPSNR / SSIM / LPIPS\nSAM / NDVI error\nEvaluation report" as OUT #E7F4F5
+
+rectangle "6. USERS &\nAPPLICATIONS\n\nResearchers / analysts\nCrop monitoring\nWater-body mapping\nDisaster response\nInfrastructure assessment" as USERS #EEF6EC
+
+SRC -right-> ING
+ING -right-> QC
+QC -right-> MODEL
+MODEL -right-> OUT
+OUT -right-> USERS
+
+rectangle "MODEL TRAINING & SELECTION\n\nReconstruction / spectral loss\nValidation and checkpoint selection" as TRAIN #FFF4D6
+TRAIN -down-> MODEL
+
+package "PERSISTENT STORAGE LAYER" as STORE {
+  database "Raw and Extracted\nSatellite Products" as RAW
+  database "Metadata and\nRadiometry Records" as META
+  database "QC Evidence, Masks\nand Pair Manifests" as QCDATA
+  database "Patch Corpus and\nSplit Manifests" as PATCHES
+  database "Model Checkpoints\nand Experiment Logs" as CKPT
+  database "GeoTIFFs, Metrics\nand Review Feedback" as RESULTS
+
+  RAW -[hidden]right- META
+  META -[hidden]right- QCDATA
+  QCDATA -[hidden]right- PATCHES
+  PATCHES -[hidden]right- CKPT
+  CKPT -[hidden]right- RESULTS
+}
+
+SRC -[hidden]down- RAW
+ING -[hidden]down- META
+QC -[hidden]down- QCDATA
+MODEL -[hidden]down- PATCHES
+OUT -[hidden]down- CKPT
+USERS -[hidden]down- RESULTS
+
+SRC -[norank]-> RAW
+ING -[norank]-> META
+QC -[norank]-> QCDATA
+QC -[norank]-> PATCHES
+TRAIN -[norank]-> CKPT
+OUT -[norank]-> RESULTS
+USERS -[#C43D3D,dashed,norank]-> RESULTS
+
+note bottom of MODEL
+Proposed target architecture. Training remains gated on QC-approved pairs,
+independent scene splits and completed review.
+end note
+
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 15:52:07 IST 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 17.0.20.1+1-1-26.04-Ubuntu
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

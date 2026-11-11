@@ -1,0 +1,78 @@
+@startuml
+
+title Deployment Diagram - LISS-IV SAR-Optical Research Environment
+
+left to right direction
+scale max 1440x810
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam titleFontSize 23
+skinparam titleFontStyle bold
+skinparam linetype ortho
+skinparam ArrowColor #475569
+skinparam node {
+  BackgroundColor #F8FAFC
+  BorderColor #64748B
+  FontColor #0F172A
+}
+skinparam artifact {
+  BackgroundColor #EFF6FF
+  BorderColor #2563EB
+  FontColor #0F172A
+}
+skinparam database {
+  BackgroundColor #DCFCE7
+  BorderColor #16A34A
+  FontColor #14532D
+}
+
+actor "Researcher" as USER
+
+node "Research Workstation\nLinux / Python" as WS {
+  artifact "QC and Acquisition\nScripts" as QC
+  artifact "Inference / Training\nRunner" as RUNNER
+  artifact "Rasterio / GDAL" as GEO
+  artifact "PyTorch Runtime" as TORCH
+
+  QC -[hidden]right- RUNNER
+  GEO -[hidden]right- TORCH
+  QC -[hidden]down- GEO
+  RUNNER -[hidden]down- TORCH
+}
+
+node "External Service\nBhoonidhi / ISRO" as CATALOGUE {
+  artifact "Scene Catalogue and\nProduct Downloads" as PRODUCTS
+}
+
+node "Local NVMe Storage" as STORE {
+  database "Raw and Extracted\nSatellite Products" as RAW
+  database "Masks, Manifests and\nPrepared Patches" as DATA
+  database "Checkpoints, GeoTIFFs\nand Evaluation Reports" as RESULTS
+
+  RAW -[hidden]down- DATA
+  DATA -[hidden]down- RESULTS
+}
+
+node "Optional Remote GPU Host" as GPU {
+  artifact "GPU Training Job" as GPUJOB
+}
+
+' Keep external nodes in a compact right-hand column.
+CATALOGUE -[hidden]down- STORE
+STORE -[hidden]down- GPU
+
+USER --> WS : use
+WS --> CATALOGUE : HTTPS
+WS --> STORE : read / write
+WS ..> GPU : optional offload
+GPU --> RESULTS : return artifacts
+
+note bottom of WS
+Local execution uses the workstation's Python environment;
+remote GPU execution is optional, not required.
+end note
+
+@enduml

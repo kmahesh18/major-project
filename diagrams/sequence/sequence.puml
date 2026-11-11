@@ -1,0 +1,57 @@
+@startuml
+
+title SAR-Optical Cloud Removal - Inference Sequence
+scale max 1440x810
+
+autonumber
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam titleFontSize 23
+skinparam titleFontStyle bold
+skinparam ArrowColor #475569
+skinparam LifeLineBorderColor #94A3B8
+skinparam ParticipantBorderColor #2563EB
+skinparam ParticipantBackgroundColor #EFF6FF
+skinparam ParticipantFontColor #0F172A
+skinparam ActorBorderColor #2563EB
+skinparam ActorBackgroundColor #DBEAFE
+skinparam ActorFontColor #0F172A
+
+actor "Researcher" as USER
+boundary "Inference Client" as UI
+control "Input Validator" as QC
+control "Geo-Preprocessor" as PRE
+control "Feature Fusion" as FUS
+control "Conditional Diffusion" as DIFF
+entity "GeoTIFF Exporter" as OUT
+
+USER -> UI : Submit cloudy LISS-IV, historical optical,\nSAR image and cloud mask
+UI -> QC : Validate files and metadata
+QC -> QC : Check bands, CRS, dates and valid pixels
+
+alt Inputs fail validation
+    QC --> UI : Report incompatible or missing inputs
+    UI --> USER : Request corrected inputs
+else Inputs are valid
+    QC -> PRE : Send validated inputs
+    PRE -> PRE : Calibrate and align to target grid
+    PRE -> FUS : Prepared optical, temporal and SAR features
+    FUS -> FUS : Encode modalities and fuse features
+    FUS -> DIFF : Fused conditions + cloud mask
+    loop Conditional denoising steps
+        DIFF -> DIFF : Predict noise and refine image
+    end
+    DIFF --> OUT : Reconstructed optical raster
+    OUT -> OUT : Restore CRS, transform and metadata
+    OUT --> UI : Cloud-reduced GeoTIFF
+    UI --> USER : Display result and offer export
+end
+
+note over FUS,DIFF
+Proposed target architecture. The checkpoint must be trained
+for the modalities supplied at inference time.
+end note
+
+@enduml

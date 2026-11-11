@@ -1,0 +1,136 @@
+@startuml
+
+title LISS-IV SAR-Optical Cloud Removal - Component Diagram
+
+top to bottom direction
+scale max 1450x900
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam titleFontSize 26
+skinparam titleFontStyle bold
+skinparam componentStyle uml2
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 24
+skinparam ranksep 30
+skinparam ArrowColor #334155
+skinparam ArrowFontColor #334155
+skinparam ComponentBorderColor #26374A
+skinparam ComponentBackgroundColor white
+skinparam ComponentFontColor #172B43
+skinparam PackageBorderColor #26374A
+skinparam PackageBackgroundColor white
+skinparam PackageFontColor #26374A
+skinparam DatabaseBorderColor #26374A
+skinparam DatabaseBackgroundColor white
+skinparam DatabaseFontColor #172B43
+
+' -------------------------------------------------
+' 1. Data sources and archive ingestion
+' -------------------------------------------------
+package "1. Data Sources and Ingestion" as DATA {
+  component "Satellite Inputs\nCloudy LISS-IV | Historical Optical\nEOS-04/RISAT SAR | Cloud Mask" as SOURCES
+  component "Catalogue and\nArchive Adapter" as ACQ
+  database "Raw Archives and\nRaster Products" as RAW
+
+  SOURCES -[hidden]right- ACQ
+  ACQ -[hidden]right- RAW
+  SOURCES --> ACQ
+  ACQ --> RAW
+}
+
+' -------------------------------------------------
+' 2. QC and geospatial preparation
+' -------------------------------------------------
+package "2. Scientific QC and Geospatial Preparation" as PREP {
+  component "Scene QC and\nPair Manager" as QC
+  database "QC Evidence and\nDataset Manifests" as MANIFEST
+  component "Radiometry and\nBand Mapping" as RAD
+  component "Mask Review and\nImage Registration" as ALIGN
+  component "Patch Builder and\nLeakage-Safe Splits" as PATCH
+
+  QC -[hidden]right- MANIFEST
+  QC -[hidden]down- RAD
+  MANIFEST -[hidden]down- ALIGN
+  RAD -[hidden]right- ALIGN
+  ALIGN -[hidden]right- PATCH
+
+  QC --> MANIFEST
+  QC --> RAD
+  RAD --> ALIGN
+  ALIGN --> PATCH
+}
+
+RAW --> QC
+
+' -------------------------------------------------
+' 3. Model engine and training services
+' -------------------------------------------------
+package "3. Model Reconstruction and Training" as MODELDEV {
+  package "Multimodal Cloud-Removal Engine" as ENGINE {
+    component "Prepared Inputs\nOptical | History | SAR | Mask" as TENSOR
+    component "Optical Encoder" as OENC
+    component "Temporal Encoder" as TENC
+    component "SAR Encoder" as SENC
+    component "Cross-Modal\nFeature Fusion" as FUS
+    component "Conditional Diffusion\nDenoising Engine" as DIFF
+
+    TENSOR -[hidden]down- TENC
+    OENC -[hidden]right- TENC
+    TENC -[hidden]right- SENC
+    TENC -[hidden]down- FUS
+    FUS -[hidden]down- DIFF
+
+    TENSOR --> OENC
+    TENSOR --> TENC
+    TENSOR --> SENC
+    OENC --> FUS
+    TENC --> FUS
+    SENC --> FUS
+    FUS --> DIFF
+  }
+
+  package "Training and Checkpoint Services" as TRAINING {
+    component "Training Controller\nOptimizer and Losses" as TRAIN
+    database "Selected Model\nCheckpoints" as CKPT
+    TRAIN -[hidden]down- CKPT
+    TRAIN --> CKPT
+  }
+
+  DIFF -[hidden]right- TRAIN
+}
+
+PATCH --> TENSOR
+TRAIN ..> DIFF
+CKPT ..> DIFF
+
+' -------------------------------------------------
+' 4. Outputs and evaluation
+' -------------------------------------------------
+package "4. Output and Evaluation" as OUTS {
+  component "GeoTIFF Writer\nGeoreferencing and Metadata" as EXPORT
+  component "Metrics Evaluator\nPSNR | SSIM | LPIPS\nSAM | NDVI Error" as EVAL
+  component "Research Dashboard\nImage and Metrics View" as DASH
+  database "Clear Optical Reference\nTraining / Evaluation Only" as REF
+
+  EXPORT -[hidden]right- EVAL
+  EVAL -[hidden]right- DASH
+  EVAL -[hidden]down- REF
+
+  EXPORT --> EVAL
+  EVAL --> DASH
+  REF --> EVAL
+}
+
+DIFF --> EXPORT
+
+note bottom of ENGINE
+Proposed target architecture.
+Only validated, compatible modalities
+may be supplied to a trained checkpoint.
+end note
+
+@enduml

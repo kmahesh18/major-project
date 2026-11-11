@@ -1,0 +1,57 @@
+@startuml
+
+title End-to-End Research Activity Workflow
+scale max 1440x810
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam titleFontSize 23
+skinparam titleFontStyle bold
+skinparam ArrowColor #475569
+
+skinparam activity {
+  BackgroundColor #EFF6FF
+  BorderColor #2563EB
+  FontColor #0F172A
+  DiamondBackgroundColor #FFF7D6
+  DiamondBorderColor #D97706
+  StartColor #16A34A
+  EndColor #DC2626
+  BarColor #94A3B8
+}
+
+|Data Engineer|
+start
+:Discover and acquire LISS-IV,\nRISAT / EOS-04 products;
+:Verify archive integrity and\ninspect product metadata;
+:Calibrate optical bands and prepare\ncloud, shadow and valid-pixel masks;
+:Check registration, overlap and\ntarget-reference compatibility;
+
+if (Do all mandatory QC gates pass?) then (Yes)
+  :Approve scene pair with QC evidence;
+  :Create scene-level train, validation\nand test splits with normalized patches;
+else (No)
+  :Record rejection or pending\nhuman mask review;
+  stop
+endif
+
+|Model Developer|
+if (Enough independent accepted pairs\nand valid splits?) then (Yes)
+  :Train conditional diffusion model\nwith supported input modalities;
+  :Validate model and select checkpoint\nusing validation data;
+else (No)
+  :Expand acquisition corpus and\nrepeat scientific QC;
+  stop
+endif
+
+|Researcher / Analyst|
+:Provide cloudy LISS-IV target,\nhistorical optical, SAR and cloud mask;
+:Validate inputs and align them\nto the target image grid;
+:Load compatible checkpoint and\nreconstruct cloud-obscured regions;
+:Export cloud-reduced, georeferenced\nLISS-IV GeoTIFF;
+:Evaluate against held-out clear reference\nusing PSNR, SSIM, LPIPS, SAM and NDVI error;
+stop
+
+@enduml

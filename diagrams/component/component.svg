@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="892.7513px" preserveAspectRatio="none" style="width:613px;height:892px;" version="1.1" viewBox="0 0 613 892" width="613.1064px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="Arial" font-size="13.0769" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="371.6863" x="122.2189" y="13.9792">LISS-IV SAR-Optical Cloud Removal - Component Diagram</text><!--MD5=[ddc4db9ac26e734dc00e4c7e2b08a2f7]
+cluster DATA--><polygon fill="#FFFFFF" points="54.8225,29.8265,161.4497,29.8265,164.9704,42.4346,204.7041,42.4346,204.7041,199.0619,54.8225,199.0619,54.8225,29.8265" style="stroke: #26374A; stroke-width: 0.7544377566722495;"/><line style="stroke: #26374A; stroke-width: 0.7544377566722495;" x1="54.8225" x2="164.9704" y1="42.4346" y2="42.4346"/><text fill="#26374A" font-family="Arial" font-size="7.0414" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="103.6095" x="56.8343" y="38.3596">1. Data Sources and Ingestion</text><!--MD5=[f8a2aeb8b2cb0dd97cfa3ca318252c8a]
+cluster PREP--><polygon fill="#FFFFFF" points="44.2603,211.1329,195.6509,211.1329,199.1716,223.7411,217.2781,223.7411,217.2781,420.6353,44.2603,420.6353,44.2603,211.1329" style="stroke: #26374A; stroke-width: 0.7544377566722495;"/><line style="stroke: #26374A; stroke-width: 0.7544377566722495;" x1="44.2603" x2="199.1716" y1="223.7411" y2="223.7411"/><text fill="#26374A" font-family="Arial" font-size="7.0414" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="148.3728" x="46.2722" y="219.6661">2. Scientific QC and Geospatial Preparation</text><!--MD5=[7216f5870e335f94d599e5323dcf1c40]
+cluster MODELDEV--><polygon fill="#FFFFFF" points="11.0651,432.7063,144.3491,432.7063,147.8698,445.3144,450.1479,445.3144,450.1479,705.1136,11.0651,705.1136,11.0651,432.7063" style="stroke: #26374A; stroke-width: 0.7544377566722495;"/><line style="stroke: #26374A; stroke-width: 0.7544377566722495;" x1="11.0651" x2="147.8698" y1="445.3144" y2="445.3144"/><text fill="#26374A" font-family="Arial" font-size="7.0414" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="130.2663" x="13.0769" y="441.2394">3. Model Reconstruction and Training</text><!--MD5=[ffc6513fb002e3385721ce00d0ea9d8d]
+cluster ENGINE--><polygon fill="#FFFFFF" points="27.1598,459.866,150.8876,459.866,154.4083,472.4742,298.2544,472.4742,298.2544,689.019,27.1598,689.019,27.1598,459.866" style="stroke: #26374A; stroke-width: 0.7544377566722495;"/><line style="stroke: #26374A; stroke-width: 0.7544377566722495;" x1="27.1598" x2="154.4083" y1="472.4742" y2="472.4742"/><text fill="#26374A" font-family="Arial" font-size="7.0414" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="120.71" x="29.1716" y="468.3992">Multimodal Cloud-Removal Engine</text><!--MD5=[ab59e3275d10f6ce64ca241d527e77b4]
+cluster TRAINING--><polygon fill="#FFFFFF" points="314.3491,574.2086,433.0473,574.2086,436.568,586.8168,438.0769,586.8168,438.0769,684.7438,314.3491,684.7438,314.3491,574.2086" style="stroke: #26374A; stroke-width: 0.7544377566722495;"/><line style="stroke: #26374A; stroke-width: 0.7544377566722495;" x1="314.3491" x2="436.568" y1="586.8168" y2="586.8168"/><text fill="#26374A" font-family="Arial" font-size="7.0414" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="115.6805" x="316.3609" y="582.7418">Training and Checkpoint Services</text><!--MD5=[764c37a2c2a20195a00ae311339d2ddf]
+cluster OUTS--><polygon fill="#FFFFFF" points="106.6272,717.1846,196.6568,717.1846,200.1775,729.7928,334.4674,729.7928,334.4674,886.9231,106.6272,886.9231,106.6272,717.1846" style="stroke: #26374A; stroke-width: 0.7544377566722495;"/><line style="stroke: #26374A; stroke-width: 0.7544377566722495;" x1="106.6272" x2="200.1775" y1="729.7928" y2="729.7928"/><text fill="#26374A" font-family="Arial" font-size="7.0414" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="87.0118" x="108.639" y="725.7178">4. Output and Evaluation</text><!--MD5=[b062cb874a6287620a53dcdc1248029a]
+entity SOURCES--><rect fill="#FFFFFF" height="43.8599" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="134.2899" x="62.6183" y="48.9389"/><rect fill="#FFFFFF" height="5.0296" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="7.5444" x="186.8491" y="51.4537"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="185.8432" y="52.4596"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="185.8432" y="54.4714"/><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="51.3018" x="70.1627" y="66.5253">Satellite Inputs</text><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="114.1716" x="70.1627" y="76.1157">Cloudy LISS-IV | Historical Optical</text><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="108.639" x="70.1627" y="85.706">EOS-04/RISAT SAR | Cloud Mask</text><!--MD5=[ec6c3030ace27e51ad488791f451112d]
+entity ACQ--><rect fill="#FFFFFF" height="34.2695" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="74.4379" x="92.5444" y="107.8907"/><rect fill="#FFFFFF" height="5.0296" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="7.5444" x="156.9231" y="110.4054"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="155.9171" y="111.4114"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="155.9171" y="113.4232"/><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="49.2899" x="100.0887" y="125.4771">Catalogue and</text><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="54.3195" x="100.0887" y="135.0674">Archive Adapter</text><!--MD5=[26aac14b09b035a8af344418b3f8345a]
+entity RAW--><path d="M94.8077,162.2756 C94.8077,157.246 129.7633,157.246 129.7633,157.246 C129.7633,157.246 164.7189,157.246 164.7189,162.2756 L164.7189,185.9829 C164.7189,191.0125 129.7633,191.0125 129.7633,191.0125 C129.7633,191.0125 94.8077,191.0125 94.8077,185.9829 L94.8077,162.2756 " fill="#FFFFFF" style="stroke: #26374A; stroke-width: 0.7544377566722495;"/><path d="M94.8077,162.2756 C94.8077,167.3051 129.7633,167.3051 129.7633,167.3051 C129.7633,167.3051 164.7189,167.3051 164.7189,162.2756 " fill="none" style="stroke: #26374A; stroke-width: 0.7544377566722495;"/><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="59.8521" x="99.8373" y="176.8442">Raw Archives and</text><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="53.3136" x="99.8373" y="186.4346">Raster Products</text><!--MD5=[d3ef473a5067122b9254af2bc2f25065]
+entity QC--><rect fill="#FFFFFF" height="34.2695" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="67.3964" x="96.0651" y="230.2454"/><rect fill="#FFFFFF" height="5.0296" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="7.5444" x="153.4023" y="232.7602"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="152.3964" y="233.7661"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="152.3964" y="235.7779"/><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="47.2781" x="103.6095" y="247.8318">Scene QC and</text><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="45.7692" x="103.6095" y="257.4222">Pair Manager</text><!--MD5=[d766f12cbb960132616af7195b037c05]
+entity MANIFEST--><path d="M52.0562,284.8868 C52.0562,279.8572 87.5148,279.8572 87.5148,279.8572 C87.5148,279.8572 122.9734,279.8572 122.9734,284.8868 L122.9734,308.5941 C122.9734,313.6237 87.5148,313.6237 87.5148,313.6237 C87.5148,313.6237 52.0562,313.6237 52.0562,308.5941 L52.0562,284.8868 " fill="#FFFFFF" style="stroke: #26374A; stroke-width: 0.7544377566722495;"/><path d="M52.0562,284.8868 C52.0562,289.9164 87.5148,289.9164 87.5148,289.9164 C87.5148,289.9164 122.9734,289.9164 122.9734,284.8868 " fill="none" style="stroke: #26374A; stroke-width: 0.7544377566722495;"/><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="57.3373" x="57.0858" y="299.4554">QC Evidence and</text><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="60.858" x="57.0858" y="309.0458">Dataset Manifests</text><!--MD5=[b41a15278d640e62cb54891cdd4a1124]
+entity RAD--><rect fill="#FFFFFF" height="34.2695" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="73.9349" x="135.0444" y="279.6057"/><rect fill="#FFFFFF" height="5.0296" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="7.5444" x="198.9201" y="282.1205"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="197.9142" y="283.1264"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="197.9142" y="285.1383"/><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="53.8166" x="142.5887" y="297.1921">Radiometry and</text><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="50.2959" x="142.5887" y="306.7825">Band Mapping</text><!--MD5=[c12e3d686a1dc3e623992b0b014bd16a]
+entity ALIGN--><rect fill="#FFFFFF" height="34.2695" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="85" x="123.9793" y="328.961"/><rect fill="#FFFFFF" height="5.0296" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="7.5444" x="198.9201" y="331.4758"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="197.9142" y="332.4817"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="197.9142" y="334.4936"/><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="58.3432" x="131.5236" y="346.5474">Mask Review and</text><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="64.8816" x="131.5236" y="356.1378">Image Registration</text><!--MD5=[e96b2c2ebc8023aa2a5008c268ca1f19]
+entity PATCH--><rect fill="#FFFFFF" height="34.2695" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="85.5029" x="123.7278" y="378.3214"/><rect fill="#FFFFFF" height="5.0296" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="7.5444" x="199.1716" y="380.8362"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="198.1657" y="381.8421"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="198.1657" y="383.8539"/><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="60.355" x="131.2722" y="395.9078">Patch Builder and</text><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="65.3846" x="131.2722" y="405.4982">Leakage-Safe Splits</text><!--MD5=[1bf65d0dd134bcd328b362cbbae48b25]
+entity TENSOR--><rect fill="#FFFFFF" height="34.2695" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="122.7219" x="105.1183" y="483.0021"/><rect fill="#FFFFFF" height="5.0296" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="7.5444" x="217.781" y="485.5169"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="216.7751" y="486.5228"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="216.7751" y="488.5347"/><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="55.3254" x="112.6627" y="500.5885">Prepared Inputs</text><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="102.6035" x="112.6627" y="510.1789">Optical | History | SAR | Mask</text><!--MD5=[7061a336773e106c806bd1f0fd3f264c]
+entity OENC--><rect fill="#FFFFFF" height="24.6791" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="73.9349" x="39.4822" y="536.9243"/><rect fill="#FFFFFF" height="5.0296" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="7.5444" x="103.358" y="539.4391"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="102.3521" y="540.445"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="102.3521" y="542.4569"/><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="53.8166" x="47.0266" y="554.5107">Optical Encoder</text><!--MD5=[5840a502993af629420bc942240e5f74]
+entity TENC--><rect fill="#FFFFFF" height="24.6791" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="81.9822" x="125.4881" y="536.9243"/><rect fill="#FFFFFF" height="5.0296" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="7.5444" x="197.4112" y="539.4391"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="196.4053" y="540.445"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="196.4053" y="542.4569"/><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="61.8639" x="133.0325" y="554.5107">Temporal Encoder</text><!--MD5=[f323393aa42d1fc91657946b4cc24a3f]
+entity SENC--><rect fill="#FFFFFF" height="24.6791" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="62.8698" x="219.5414" y="536.9243"/><rect fill="#FFFFFF" height="5.0296" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="7.5444" x="272.352" y="539.4391"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="271.3461" y="540.445"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="271.3461" y="542.4569"/><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="42.7515" x="227.0858" y="554.5107">SAR Encoder</text><!--MD5=[8eb421e9d9ea3a79ebe6b40b7cd9583d]
+entity FUS--><rect fill="#FFFFFF" height="34.2695" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="69.9112" x="149.1272" y="593.3211"/><rect fill="#FFFFFF" height="5.0296" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="7.5444" x="208.9793" y="595.8358"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="207.9733" y="596.8418"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="207.9733" y="598.8536"/><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="42.2485" x="156.6716" y="610.9075">Cross-Modal</text><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="49.7929" x="156.6716" y="620.4978">Feature Fusion</text><!--MD5=[1801c148efbd29682d3deca4f4a55060]
+entity DIFF--><rect fill="#FFFFFF" height="34.2695" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="91.5384" x="173.0177" y="642.6814"/><rect fill="#FFFFFF" height="5.0296" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="7.5444" x="254.497" y="645.1962"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="253.4911" y="646.2021"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="253.4911" y="648.2139"/><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="71.4201" x="180.5621" y="660.2678">Conditional Diffusion</text><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="59.8521" x="180.5621" y="669.8582">Denoising Engine</text><!--MD5=[0d712aeb909f67ddccfa7047adb24bab]
+entity TRAIN--><rect fill="#FFFFFF" height="34.2695" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="93.0473" x="322.1449" y="593.3211"/><rect fill="#FFFFFF" height="5.0296" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="7.5444" x="405.1331" y="595.8358"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="404.1272" y="596.8418"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="404.1272" y="598.8536"/><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="64.3787" x="329.6893" y="610.9075">Training Controller</text><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="72.929" x="329.6893" y="620.4978">Optimizer and Losses</text><!--MD5=[2815f78a19f57aa863824eacbb6a610f]
+entity CKPT--><path d="M337.7366,647.9625 C337.7366,642.9329 368.6686,642.9329 368.6686,642.9329 C368.6686,642.9329 399.6005,642.9329 399.6005,647.9625 L399.6005,671.6698 C399.6005,676.6994 368.6686,676.6994 368.6686,676.6994 C368.6686,676.6994 337.7366,676.6994 337.7366,671.6698 L337.7366,647.9625 " fill="#FFFFFF" style="stroke: #26374A; stroke-width: 0.7544377566722495;"/><path d="M337.7366,647.9625 C337.7366,652.992 368.6686,652.992 368.6686,652.992 C368.6686,652.992 399.6005,652.992 399.6005,647.9625 " fill="none" style="stroke: #26374A; stroke-width: 0.7544377566722495;"/><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="51.8047" x="342.7662" y="662.5311">Selected Model</text><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="41.2426" x="342.7662" y="672.1215">Checkpoints</text><!--MD5=[1d6c4dfc155b0024fe81e24adadba2ff]
+entity EXPORT--><rect fill="#FFFFFF" height="34.2695" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="122.2189" x="157.6775" y="736.2971"/><rect fill="#FFFFFF" height="5.0296" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="7.5444" x="269.8372" y="738.8119"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="268.8313" y="739.8178"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="268.8313" y="741.8296"/><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="49.7929" x="165.2219" y="753.8835">GeoTIFF Writer</text><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="102.1006" x="165.2219" y="763.4739">Georeferencing and Metadata</text><!--MD5=[cf1966bee45728be87a7caae8fe60794]
+entity EVAL--><rect fill="#FFFFFF" height="43.8599" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="89.5266" x="174.0236" y="785.6574"/><rect fill="#FFFFFF" height="5.0296" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="7.5444" x="253.4911" y="788.1722"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="252.4852" y="789.1781"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="252.4852" y="791.19"/><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="58.8461" x="181.568" y="803.2438">Metrics Evaluator</text><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="69.4083" x="181.568" y="812.8342">PSNR | SSIM | LPIPS</text><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="59.3491" x="181.568" y="822.4246">SAM | NDVI Error</text><!--MD5=[1d6f150eca6209a1647a729025e19db0]
+entity DASH--><rect fill="#FFFFFF" height="34.2695" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="101.5976" x="114.6745" y="844.6042"/><rect fill="#FFFFFF" height="5.0296" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="7.5444" x="206.213" y="847.1189"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="205.2071" y="848.1249"/><rect fill="#FFFFFF" height="1.0059" style="stroke: #26374A; stroke-width: 0.7544377566722495;" width="2.0118" x="205.2071" y="850.1367"/><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="70.4142" x="122.2189" y="862.1906">Research Dashboard</text><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="81.4793" x="122.2189" y="871.7809">Image and Metrics View</text><!--MD5=[08ba871042f7c3b9549b048a11da1ac7]
+entity REF--><path d="M228.5946,849.8852 C228.5946,844.8556 277.6331,844.8556 277.6331,844.8556 C277.6331,844.8556 326.6715,844.8556 326.6715,849.8852 L326.6715,873.5926 C326.6715,878.6222 277.6331,878.6222 277.6331,878.6222 C277.6331,878.6222 228.5946,878.6222 228.5946,873.5926 L228.5946,849.8852 " fill="#FFFFFF" style="stroke: #26374A; stroke-width: 0.7544377566722495;"/><path d="M228.5946,849.8852 C228.5946,854.9148 277.6331,854.9148 277.6331,854.9148 C277.6331,854.9148 326.6715,854.9148 326.6715,849.8852 " fill="none" style="stroke: #26374A; stroke-width: 0.7544377566722495;"/><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="79.9704" x="233.6242" y="864.4539">Clear Optical Reference</text><text fill="#172B43" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="88.0177" x="233.6242" y="874.0442">Training / Evaluation Only</text><path d="M458.1952,532.3625 L458.1952,566.1632 L607.0709,566.1632 L607.0709,537.3921 L602.0413,532.3625 L458.1952,532.3625 " fill="#FBFB77" style="stroke: #A80036; stroke-width: 0.5029585044481664;"/><path d="M602.0413,532.3625 L602.0413,537.3921 L607.0709,537.3921 L602.0413,532.3625 " fill="#FBFB77" style="stroke: #A80036; stroke-width: 0.5029585044481664;"/><text fill="#000000" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="99.5858" x="461.2129" y="542.4045">Proposed target architecture.</text><text fill="#000000" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="127.7515" x="461.2129" y="551.9949">Only validated, compatible modalities</text><text fill="#000000" font-family="Arial" font-size="7.0414" lengthAdjust="spacingAndGlyphs" textLength="138.3136" x="461.2129" y="561.5853">may be supplied to a trained checkpoint.</text><!--MD5=[25a8223a478a8d596454b0b7e93ecb2f]
+link SOURCES to ACQ--><!--MD5=[25a8223a478a8d596454b0b7e93ecb2f]
+link SOURCES to ACQ--><path d="M142.1713,92.8975 C142.1713,92.8975 142.1713,104.3901 142.1713,104.3901 " fill="none" id="SOURCES-&gt;ACQ" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><polygon fill="#334155" points="142.1713,106.9049,144.1831,102.3782,142.1713,104.3901,140.1594,102.3782,142.1713,106.9049" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><!--MD5=[3f5b8fd2a3e019fa6d1f980679508277]
+link ACQ to RAW--><!--MD5=[3f5b8fd2a3e019fa6d1f980679508277]
+link ACQ to RAW--><path d="M141.4168,142.3383 C141.4168,142.3383 141.4168,153.8661 141.4168,153.8661 " fill="none" id="ACQ-&gt;RAW" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><polygon fill="#334155" points="141.4168,156.3809,143.4287,151.8543,141.4168,153.8661,139.405,151.8543,141.4168,156.3809" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><!--MD5=[14c2d78a9eb3790ec5ad6872355bb863]
+link QC to MANIFEST--><!--MD5=[14c2d78a9eb3790ec5ad6872355bb863]
+link QC to MANIFEST--><path d="M114.0056,264.6427 C114.0056,264.6427 114.0056,276.4572 114.0056,276.4572 " fill="none" id="QC-&gt;MANIFEST" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><polygon fill="#334155" points="114.0056,278.972,116.0174,274.4454,114.0056,276.4572,111.9938,274.4454,114.0056,278.972" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><!--MD5=[88a2521ad5f20fe624795e9bb7ec6190]
+link QC to RAD--><!--MD5=[88a2521ad5f20fe624795e9bb7ec6190]
+link QC to RAD--><path d="M153.9908,264.6427 C153.9908,264.6427 153.9908,276.1252 153.9908,276.1252 " fill="none" id="QC-&gt;RAD" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><polygon fill="#334155" points="153.9908,278.64,156.0026,274.1134,153.9908,276.1252,151.979,274.1134,153.9908,278.64" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><!--MD5=[305be007bfb7ed8af651aea12d56ad63]
+link MANIFEST to ALIGN--><!--MD5=[8eb6644a27fc762b653cb85bcd7ecd4d]
+link RAD to ALIGN--><!--MD5=[8eb6644a27fc762b653cb85bcd7ecd4d]
+link RAD to ALIGN--><path d="M184.3343,314.003 C184.3343,314.003 184.3343,325.4856 184.3343,325.4856 " fill="none" id="RAD-&gt;ALIGN" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><polygon fill="#334155" points="184.3343,328.0004,186.3461,323.4738,184.3343,325.4856,182.3225,323.4738,184.3343,328.0004" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><!--MD5=[c3038787bee2bd42ee5397c75b542908]
+link ALIGN to PATCH--><!--MD5=[c3038787bee2bd42ee5397c75b542908]
+link ALIGN to PATCH--><path d="M180.6476,363.3584 C180.6476,363.3584 180.6476,374.8409 180.6476,374.8409 " fill="none" id="ALIGN-&gt;PATCH" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><polygon fill="#334155" points="180.6476,377.3557,182.6594,372.8291,180.6476,374.8409,178.6358,372.8291,180.6476,377.3557" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><!--MD5=[969f768f36f258d4e36b45668f532e1d]
+link RAW to QC--><path d="M129.7633,191.1202 C129.7633,191.1202 129.7633,226.8252 129.7633,226.8252 " fill="none" id="RAW-&gt;QC" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><polygon fill="#334155" points="129.7633,229.34,131.7751,224.8134,129.7633,226.8252,127.7515,224.8134,129.7633,229.34" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><!--MD5=[18ca692bd0d93ef23475a0b35f92122e]
+link TENSOR to TENC--><!--MD5=[18ca692bd0d93ef23475a0b35f92122e]
+link TENSOR to TENC--><path d="M180.1446,517.4598 C180.1446,517.4598 180.1446,533.4539 180.1446,533.4539 " fill="none" id="TENSOR-&gt;TENC" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><polygon fill="#334155" points="180.1446,535.9687,182.1565,531.4421,180.1446,533.4539,178.1328,531.4421,180.1446,535.9687" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><!--MD5=[6bb731d60a8684759c8bf61a172b840d]
+link OENC to TENC--><!--MD5=[9867b18f47bc0be591ceb67941734e75]
+link TENC to SENC--><!--MD5=[608b85bbd5f4976bb276f9b7f516784e]
+link TENC to FUS--><!--MD5=[608b85bbd5f4976bb276f9b7f516784e]
+link TENC to FUS--><path d="M188.021,561.7956 C188.021,561.7956 188.021,589.7953 188.021,589.7953 " fill="none" id="TENC-&gt;FUS" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><polygon fill="#334155" points="188.021,592.3101,190.0328,587.7835,188.021,589.7953,186.0091,587.7835,188.021,592.3101" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><!--MD5=[29a66e72e7827d4e09f0f511ea75a5c3]
+link FUS to DIFF--><!--MD5=[29a66e72e7827d4e09f0f511ea75a5c3]
+link FUS to DIFF--><path d="M203.6982,627.7184 C203.6982,627.7184 203.6982,639.2009 203.6982,639.2009 " fill="none" id="FUS-&gt;DIFF" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><polygon fill="#334155" points="203.6982,641.7157,205.71,637.1891,203.6982,639.2009,201.6864,637.1891,203.6982,641.7157" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><!--MD5=[e3aec7c47cecb9e6aa0ee20829f8c83e]
+link TENSOR to OENC--><path d="M109.2677,517.4598 C109.2677,517.4598 109.2677,533.4539 109.2677,533.4539 " fill="none" id="TENSOR-&gt;OENC" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><polygon fill="#334155" points="109.2677,535.9687,111.2796,531.4421,109.2677,533.4539,107.2559,531.4421,109.2677,535.9687" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><!--MD5=[1011535e816b61754ace7ab2d16baec6]
+link TENSOR to SENC--><path d="M223.6908,517.4598 C223.6908,517.4598 223.6908,533.4539 223.6908,533.4539 " fill="none" id="TENSOR-&gt;SENC" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><polygon fill="#334155" points="223.6908,535.9687,225.7026,531.4421,223.6908,533.4539,221.679,531.4421,223.6908,535.9687" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><!--MD5=[71e0ac6a0f4bbbba5806698e56b10cc6]
+link OENC to FUS--><path d="M76.4497,561.7604 C76.4497,579.6154 76.4497,610.2959 76.4497,610.2959 C76.4497,610.2959 145.7121,610.2959 145.7121,610.2959 " fill="none" id="OENC-&gt;FUS" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><polygon fill="#334155" points="148.2269,610.2959,143.7003,608.2841,145.7121,610.2959,143.7003,612.3077,148.2269,610.2959" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><!--MD5=[e7c5642337dd96114a5fedcb87db1056]
+link SENC to FUS--><path d="M219.3151,553.4616 C215.6887,553.4616 213.2544,553.4616 213.2544,553.4616 C213.2544,553.4616 213.2544,589.9261 213.2544,589.9261 " fill="none" id="SENC-&gt;FUS" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><polygon fill="#334155" points="213.2544,592.4409,215.2662,587.9142,213.2544,589.9261,211.2426,587.9142,213.2544,592.4409" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><!--MD5=[d7a9d685e56e179c9092014c1f67756e]
+link TRAIN to CKPT--><!--MD5=[d7a9d685e56e179c9092014c1f67756e]
+link TRAIN to CKPT--><path d="M378.9792,627.7184 C378.9792,627.7184 378.9792,639.5379 378.9792,639.5379 " fill="none" id="TRAIN-&gt;CKPT" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><polygon fill="#334155" points="378.9792,642.0527,380.9911,637.5261,378.9792,639.5379,376.9674,637.5261,378.9792,642.0527" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><!--MD5=[f21db826e99c78fbdf32c0aaef85fb0a]
+link DIFF to TRAIN--><!--MD5=[3064ddc34dd0f601c27f414eb1dae6e3]
+link TRAIN to DIFF--><path d="M325.1627,627.7787 C325.1627,641.9219 325.1627,659.5858 325.1627,659.5858 C325.1627,659.5858 267.9461,659.5858 267.9461,659.5858 " fill="none" id="TRAIN-&gt;DIFF" style="stroke: #334155; stroke-width: 0.5029585044481664; stroke-dasharray: 7.0,7.0;"/><polygon fill="#334155" points="265.4313,659.5858,269.9579,661.5977,267.9461,659.5858,269.9579,657.574,265.4313,659.5858" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><!--MD5=[b77688f25062a696a31ae561f79a6be4]
+link PATCH to TENSOR--><path d="M166.4793,412.7388 C166.4793,412.7388 166.4793,479.5518 166.4793,479.5518 " fill="none" id="PATCH-&gt;TENSOR" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><polygon fill="#334155" points="166.4793,482.0666,168.4911,477.54,166.4793,479.5518,164.4674,477.54,166.4793,482.0666" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><!--MD5=[11a6502ced242f174ea693686e42268a]
+link CKPT to DIFF--><path d="M337.6109,668.1361 C337.6109,668.1361 268.0216,668.1361 268.0216,668.1361 " fill="none" id="CKPT-&gt;DIFF" style="stroke: #334155; stroke-width: 0.5029585044481664; stroke-dasharray: 7.0,7.0;"/><polygon fill="#334155" points="265.5068,668.1361,270.0334,670.148,268.0216,668.1361,270.0334,666.1243,265.5068,668.1361" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><!--MD5=[94d145d4906f9d451ed3fc01f93068b0]
+link EXPORT to EVAL--><!--MD5=[94d145d4906f9d451ed3fc01f93068b0]
+link EXPORT to EVAL--><path d="M233.7097,770.7195 C233.7097,770.7195 233.7097,782.2373 233.7097,782.2373 " fill="none" id="EXPORT-&gt;EVAL" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><polygon fill="#334155" points="233.7097,784.7521,235.7216,780.2255,233.7097,782.2373,231.6979,780.2255,233.7097,784.7521" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><!--MD5=[aefa1e9f9291a8bbb9bfc82e16ba7a59]
+link EVAL to DASH--><!--MD5=[aefa1e9f9291a8bbb9bfc82e16ba7a59]
+link EVAL to DASH--><path d="M202.1893,829.616 C202.1893,829.616 202.1893,841.1086 202.1893,841.1086 " fill="none" id="EVAL-&gt;DASH" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><polygon fill="#334155" points="202.1893,843.6234,204.2012,839.0968,202.1893,841.1086,200.1775,839.0968,202.1893,843.6234" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><!--MD5=[5a91abc7cfd2b9ac1093c68a72bb192e]
+link EVAL to REF--><!--MD5=[156504a0c9249fa2f439729f27842b0f]
+link REF to EVAL--><path d="M251.8967,844.6042 C251.8967,844.6042 251.8967,832.85 251.8967,832.85 " fill="none" id="REF-&gt;EVAL" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><polygon fill="#334155" points="251.8967,830.3352,249.8849,834.8618,251.8967,832.85,253.9085,834.8618,251.8967,830.3352" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><!--MD5=[b33211cb86ad77083c1e0feda4a280d7]
+link DIFF to EXPORT--><path d="M218.7869,676.9882 C218.7869,676.9882 218.7869,732.7764 218.7869,732.7764 " fill="none" id="DIFF-&gt;EXPORT" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><polygon fill="#334155" points="218.7869,735.2911,220.7988,730.7645,218.7869,732.7764,216.7751,730.7645,218.7869,735.2911" style="stroke: #334155; stroke-width: 0.5029585044481664;"/><!--MD5=[5e7ada7e0335e892cc06e22e4d3dd766]
+link ENGINE to GMN68--><path d="M298.4002,534.8521 C301.1032,534.8521 305.0427,534.8521 309.9886,534.8521 C319.8804,534.8521 333.7978,534.8521 349.9007,534.8521 C382.1064,534.8521 423.0535,534.8521 458.0192,534.8521 " fill="none" id="ENGINE-GMN68" style="stroke: #334155; stroke-width: 0.5029585044481664; stroke-dasharray: 7.0,7.0;"/><!--MD5=[c0f5476db1367db95f9dd5de81ddae88]
+@startuml
+
+title LISS-IV SAR-Optical Cloud Removal - Component Diagram
+
+top to bottom direction
+scale max 1450x900
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam titleFontSize 26
+skinparam titleFontStyle bold
+skinparam componentStyle uml2
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 24
+skinparam ranksep 30
+skinparam ArrowColor #334155
+skinparam ArrowFontColor #334155
+skinparam ComponentBorderColor #26374A
+skinparam ComponentBackgroundColor white
+skinparam ComponentFontColor #172B43
+skinparam PackageBorderColor #26374A
+skinparam PackageBackgroundColor white
+skinparam PackageFontColor #26374A
+skinparam DatabaseBorderColor #26374A
+skinparam DatabaseBackgroundColor white
+skinparam DatabaseFontColor #172B43
+
+package "1. Data Sources and Ingestion" as DATA {
+  component "Satellite Inputs\nCloudy LISS-IV | Historical Optical\nEOS-04/RISAT SAR | Cloud Mask" as SOURCES
+  component "Catalogue and\nArchive Adapter" as ACQ
+  database "Raw Archives and\nRaster Products" as RAW
+
+  SOURCES -[hidden]right- ACQ
+  ACQ -[hidden]right- RAW
+  SOURCES - -> ACQ
+  ACQ - -> RAW
+}
+
+package "2. Scientific QC and Geospatial Preparation" as PREP {
+  component "Scene QC and\nPair Manager" as QC
+  database "QC Evidence and\nDataset Manifests" as MANIFEST
+  component "Radiometry and\nBand Mapping" as RAD
+  component "Mask Review and\nImage Registration" as ALIGN
+  component "Patch Builder and\nLeakage-Safe Splits" as PATCH
+
+  QC -[hidden]right- MANIFEST
+  QC -[hidden]down- RAD
+  MANIFEST -[hidden]down- ALIGN
+  RAD -[hidden]right- ALIGN
+  ALIGN -[hidden]right- PATCH
+
+  QC - -> MANIFEST
+  QC - -> RAD
+  RAD - -> ALIGN
+  ALIGN - -> PATCH
+}
+
+RAW - -> QC
+
+package "3. Model Reconstruction and Training" as MODELDEV {
+  package "Multimodal Cloud-Removal Engine" as ENGINE {
+    component "Prepared Inputs\nOptical | History | SAR | Mask" as TENSOR
+    component "Optical Encoder" as OENC
+    component "Temporal Encoder" as TENC
+    component "SAR Encoder" as SENC
+    component "Cross-Modal\nFeature Fusion" as FUS
+    component "Conditional Diffusion\nDenoising Engine" as DIFF
+
+    TENSOR -[hidden]down- TENC
+    OENC -[hidden]right- TENC
+    TENC -[hidden]right- SENC
+    TENC -[hidden]down- FUS
+    FUS -[hidden]down- DIFF
+
+    TENSOR - -> OENC
+    TENSOR - -> TENC
+    TENSOR - -> SENC
+    OENC - -> FUS
+    TENC - -> FUS
+    SENC - -> FUS
+    FUS - -> DIFF
+  }
+
+  package "Training and Checkpoint Services" as TRAINING {
+    component "Training Controller\nOptimizer and Losses" as TRAIN
+    database "Selected Model\nCheckpoints" as CKPT
+    TRAIN -[hidden]down- CKPT
+    TRAIN - -> CKPT
+  }
+
+  DIFF -[hidden]right- TRAIN
+}
+
+PATCH - -> TENSOR
+TRAIN ..> DIFF
+CKPT ..> DIFF
+
+package "4. Output and Evaluation" as OUTS {
+  component "GeoTIFF Writer\nGeoreferencing and Metadata" as EXPORT
+  component "Metrics Evaluator\nPSNR | SSIM | LPIPS\nSAM | NDVI Error" as EVAL
+  component "Research Dashboard\nImage and Metrics View" as DASH
+  database "Clear Optical Reference\nTraining / Evaluation Only" as REF
+
+  EXPORT -[hidden]right- EVAL
+  EVAL -[hidden]right- DASH
+  EVAL -[hidden]down- REF
+
+  EXPORT - -> EVAL
+  EVAL - -> DASH
+  REF - -> EVAL
+}
+
+DIFF - -> EXPORT
+
+note bottom of ENGINE
+Proposed target architecture.
+Only validated, compatible modalities
+may be supplied to a trained checkpoint.
+end note
+
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 15:52:07 IST 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 17.0.20.1+1-1-26.04-Ubuntu
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

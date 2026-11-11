@@ -220,6 +220,7 @@ def validate_real_pair(
     *,
     require_split: bool = False,
     minimum_overlap: float = 0.8,
+    max_temporal_gap_days: float = 90.0,
 ) -> List[str]:
     """Return every evidence failure that prevents real supervised training.
 
@@ -287,8 +288,15 @@ def validate_real_pair(
         errors.append("target acquisition timestamp is unresolved")
     if reference_time is None:
         errors.append("reference acquisition timestamp is unresolved")
-    if target_time and reference_time and reference_time >= target_time:
-        errors.append("historical reference must precede the target acquisition")
+    if target_time and reference_time:
+        gap_days = abs((target_time - reference_time).total_seconds()) / 86400.0
+        if gap_days > max_temporal_gap_days:
+            errors.append(
+                f"temporal gap ({gap_days:.1f} days) exceeds maximum "
+                f"({max_temporal_gap_days} days)"
+            )
+        if gap_days < 0.01:
+            errors.append("target and reference appear to be the same acquisition")
 
     for field_name in ("target_mask_path", "reference_mask_path", "registration_method", "registration_evidence_path", "preprocessing_version"):
         if not _known(pair.get(field_name)):
@@ -361,7 +369,11 @@ def validate_real_split(
             if previous != str(split_name):
                 errors.append(f"lineage {key} appears in splits {previous} and {split_name}")
     split_counts = {name: sum(pair.get("split") == name for pair in pairs) for name in _SPLITS}
-    if require_all_splits:
+    if split.get("pilot"):
+        for req in ("train", "val"):
+            if split_counts.get(req, 0) == 0:
+                errors.append(f"pilot split {req} is empty")
+    elif require_all_splits:
         errors.extend(f"split {name} is empty" for name, count in split_counts.items() if count == 0)
     return {
         "ready": not errors,

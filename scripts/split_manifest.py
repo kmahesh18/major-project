@@ -54,6 +54,8 @@ def main() -> int:
     parser.add_argument("--scenes", type=Path, required=True,
                         help="Scene JSONL used to re-check every real-data evidence gate")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--pilot", action="store_true",
+                        help="Allow pilot 2-way train/val split across 2 independent AOIs")
     args = parser.parse_args()
     pairs_path = external_path(args.pairs)
     output = external_path(args.output)
@@ -79,8 +81,27 @@ def main() -> int:
         report["reason"] = "No accepted real_liss4 pairs; unresolved/rejected records cannot enter a split."
     elif gate_errors:
         report["reason"] = "Accepted pairs failed the independent real-data evidence gate."
-    elif len(groups) < 3:
-        report["reason"] = "Fewer than three independent scene groups; train/validation/test would be fabricated."
+    elif len(groups) < 2:
+        report["reason"] = "Fewer than two independent scene groups; cannot split across independent AOIs."
+    elif len(groups) == 2 and not args.pilot:
+        report["reason"] = "Fewer than three independent scene groups; train/validation/test would be fabricated. Use --pilot for 2-way train/val split."
+    elif len(groups) == 2 and args.pilot:
+        # Sort so chilika (or first AOI) is train and second is val
+        sorted_groups = sorted(
+            groups,
+            key=lambda values: 0 if eligible[values[0]].get("aoi") == "chilika_lake_odisha" else 1,
+        )
+        names = ("train", "val")
+        for position, group in enumerate(sorted_groups):
+            split = names[position]
+            group_ids = [eligible[index]["pair_id"] for index in group]
+            report["groups"].append({"split": split, "pair_ids": group_ids})
+            for index in group:
+                eligible[index]["split"] = split
+        report["accepted_pairs"] = eligible
+        report["pilot"] = True
+        report["pilot_note"] = "Pilot 2-way split (train/val) across 2 independent AOIs. Full 3-way benchmark requires a third independent AOI."
+        report["status"] = "ready_for_training"
     else:
         names = ("train", "val", "test")
         for position, group in enumerate(sorted(groups, key=lambda values: min(eligible[index]["pair_id"] for index in values))):

@@ -1,0 +1,113 @@
+@startuml
+
+title LISS-IV SAR-Optical Cloud Removal - System Architecture
+
+' Use a top-to-bottom graph with explicitly horizontal main-flow links.
+'this separates layout direction from the vertical storage connections.
+scale max 1600x900
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam titleFontName Arial
+skinparam titleFontSize 27
+skinparam titleFontStyle bold
+skinparam titleFontColor #17365D
+skinparam linetype ortho
+skinparam nodesep 30
+skinparam ranksep 60
+skinparam Padding 16
+skinparam ArrowColor #1F3B63
+skinparam ArrowFontColor #334155
+skinparam ArrowFontSize 12
+skinparam ArrowThickness 2
+skinparam rectangle {
+  RoundCorner 18
+  BorderColor #1F3B63
+  BorderThickness 2
+  FontColor #17324D
+  FontSize 15
+}
+skinparam database {
+  BorderColor #B66A2D
+  BackgroundColor #FCEAD8
+  FontColor #17324D
+  FontSize 13
+}
+skinparam package {
+  BorderColor #1F3B63
+  BackgroundColor #F2EFFA
+  FontColor #17324D
+  FontSize 16
+}
+
+' =====================================================
+' MAIN SYSTEM FLOW: six horizontally aligned stages
+' =====================================================
+rectangle "1. DATA SOURCES\n\nBhoonidhi / ISRO\nCloudy LISS-IV target\nHistorical optical input\nRISAT / EOS-04 SAR\nCloud and validity masks\nClear reference: train / eval only" as SRC #EAF2FB
+
+rectangle "2. INGESTION &\nPROCESSING\n\nCatalogue and download\nArchive integrity checks\nSafe extraction\nRadiometric calibration\nBand mapping and alignment" as ING #EAF5E9
+
+rectangle "3. SCIENTIFIC QC\n& DATASET\n\nCloud / shadow review\nRegistration and pair QC\nReference suitability\nAccepted pairs and splits\nLeakage-safe patches" as QC #FFF5E4
+
+rectangle "4. MULTIMODAL\nDIFFUSION MODEL\n\nOptical encoder\nTemporal optical encoder\nSAR encoder\nCross-modal feature fusion\nConditional denoising" as MODEL #FCECEE
+
+rectangle "5. OUTPUT &\nEVALUATION\n\nCloud-reduced LISS-IV\nGeoTIFF with georeferencing\nPSNR / SSIM / LPIPS\nSAM / NDVI error\nEvaluation report" as OUT #E7F4F5
+
+rectangle "6. USERS &\nAPPLICATIONS\n\nResearchers / analysts\nCrop monitoring\nWater-body mapping\nDisaster response\nInfrastructure assessment" as USERS #EEF6EC
+
+' Right-directed links intentionally keep the six stages on one wide row.
+SRC -right-> ING
+ING -right-> QC
+QC -right-> MODEL
+MODEL -right-> OUT
+OUT -right-> USERS
+
+' =====================================================
+' MODEL TRAINING CONTROL: above the central model block
+' =====================================================
+rectangle "MODEL TRAINING & SELECTION\n\nReconstruction / spectral loss\nValidation and checkpoint selection" as TRAIN #FFF4D6
+TRAIN -down-> MODEL
+
+' =====================================================
+' PERSISTENT STORAGE: separate row beneath the main flow
+' =====================================================
+package "PERSISTENT STORAGE LAYER" as STORE {
+  database "Raw and Extracted\nSatellite Products" as RAW
+  database "Metadata and\nRadiometry Records" as META
+  database "QC Evidence, Masks\nand Pair Manifests" as QCDATA
+  database "Patch Corpus and\nSplit Manifests" as PATCHES
+  database "Model Checkpoints\nand Experiment Logs" as CKPT
+  database "GeoTIFFs, Metrics\nand Review Feedback" as RESULTS
+
+  RAW -[hidden]right- META
+  META -[hidden]right- QCDATA
+  QCDATA -[hidden]right- PATCHES
+  PATCHES -[hidden]right- CKPT
+  CKPT -[hidden]right- RESULTS
+}
+
+' Hidden alignment hints place storage under the corresponding stages.
+SRC -[hidden]down- RAW
+ING -[hidden]down- META
+QC -[hidden]down- QCDATA
+MODEL -[hidden]down- PATCHES
+OUT -[hidden]down- CKPT
+USERS -[hidden]down- RESULTS
+
+' Visible storage links do not participate in layout ranking.
+SRC -[norank]-> RAW
+ING -[norank]-> META
+QC -[norank]-> QCDATA
+QC -[norank]-> PATCHES
+TRAIN -[norank]-> CKPT
+OUT -[norank]-> RESULTS
+USERS -[#C43D3D,dashed,norank]-> RESULTS
+
+note bottom of MODEL
+Proposed target architecture. Training remains gated on QC-approved pairs,
+independent scene splits and completed review.
+end note
+
+@enduml
